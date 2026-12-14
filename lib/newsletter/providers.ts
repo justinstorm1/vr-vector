@@ -1,5 +1,7 @@
 import "server-only"
 
+import { Resend } from "resend"
+
 /**
  * Newsletter provider adapters. Select one with NEWSLETTER_PROVIDER and set
  * that provider's variables (see README). If nothing is configured the
@@ -19,6 +21,30 @@ function env(name: string) {
 }
 
 const providers: Record<string, () => Provider | undefined> = {
+  // https://resend.com/docs/api-reference/contacts/create-contact
+  // Saves each signup as a Resend contact so you can email everyone with a
+  // Broadcast from the Resend dashboard.
+  resend: () => {
+    const key = env("RESEND_API_KEY")
+    if (!key) return
+    // "VR Vector Newsletter" segment. Contacts are still created without it.
+    const segmentId = env("RESEND_SEGMENT_ID")
+    const resend = new Resend(key)
+    return async (email) => {
+      const { error } = await resend.contacts.create({
+        email,
+        ...(segmentId ? { segments: [{ id: segmentId }] } : {}),
+      })
+      if (!error) return new Response(null, { status: 201 })
+      return new Response(JSON.stringify(error), {
+        status:
+          "statusCode" in error && typeof error.statusCode === "number"
+            ? error.statusCode
+            : 500,
+      })
+    }
+  },
+
   // https://docs.buttondown.com/api-subscribers-create
   buttondown: () => {
     const key = env("BUTTONDOWN_API_KEY")
@@ -118,7 +144,10 @@ const providers: Record<string, () => Provider | undefined> = {
 }
 
 function getProvider(): Provider | undefined {
-  const name = env("NEWSLETTER_PROVIDER")?.toLowerCase()
+  // Resend is used by default whenever its API key is present.
+  const name =
+    env("NEWSLETTER_PROVIDER")?.toLowerCase() ??
+    (env("RESEND_API_KEY") ? "resend" : undefined)
   if (!name || !(name in providers)) return
   return providers[name]()
 }

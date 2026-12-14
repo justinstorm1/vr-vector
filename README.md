@@ -86,6 +86,7 @@ The signup form posts to `/api/subscribe`, which forwards the address to one pro
 
    | `NEWSLETTER_PROVIDER` | Required variables | Notes |
    | --- | --- | --- |
+   | `resend` (default when `RESEND_API_KEY` is set) | `RESEND_API_KEY`, `RESEND_SEGMENT_ID` | Saves each signup as a Resend contact (email only) in the segment given by `RESEND_SEGMENT_ID` (the "VR Vector Newsletter" segment) using the official `resend` SDK. Email everyone with a Broadcast (see below) |
    | `buttondown` | `BUTTONDOWN_API_KEY` | |
    | `kit` | `KIT_API_KEY`, `KIT_FORM_ID` | Kit (ConvertKit) v4 API. Creates the subscriber, then adds them to the form |
    | `mailchimp` | `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID` | The data center is read from the key suffix (for example `-us21`). Uses double opt-in (`pending`) |
@@ -104,6 +105,12 @@ The signup form posts to `/api/subscribe`, which forwards the address to one pro
 4. Submit a real address and confirm it appears in the provider dashboard. Provider APIs change, so check the request in `lib/newsletter/providers.ts` against the provider's current docs (each adapter links to them).
 
 Keys are only read on the server and never reach the browser. The form validates on both client and server and includes a hidden honeypot field to filter basic bots. If a provider says an address is already subscribed, the visitor sees the success message.
+
+### Emailing everyone with Resend
+
+1. Put your key and segment ID in `.env.local` as `RESEND_API_KEY=re_...` and `RESEND_SEGMENT_ID=...` (no `NEXT_PUBLIC_` prefix, which would expose them to browsers). Add the same variables in Vercel and redeploy.
+2. Every address entered in the form appears under **Contacts** in Resend, in the "VR Vector Newsletter" segment.
+3. To send an update to all of them, verify your sending domain under **Domains**, then open **Broadcasts**, create a broadcast, choose the "VR Vector Newsletter" segment, write the email and send or schedule it. Resend adds an unsubscribe link and skips anyone who has unsubscribed.
 
 To add another provider, add an entry to the `providers` map in `lib/newsletter/providers.ts`.
 

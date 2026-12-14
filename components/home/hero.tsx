@@ -25,7 +25,7 @@ export function Hero() {
           >
             A New Perspective{" "}
             <span className="sm:block">
-              on <span className="text-primary">Virtual Reality</span>.
+              on <span className="text-primary">Virtual Reality</span>
             </span>
           </h1>
 

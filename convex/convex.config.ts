@@ -2,6 +2,7 @@ import { defineApp } from "convex/server"
 import { v } from "convex/values"
 import auth from "@convex-dev/auth/convex.config.js"
 import authEmail from "@convex-dev/auth/components/email/convex.config.js"
+import rateLimiter from "@convex-dev/rate-limiter/convex.config.js"
 import resend from "@convex-dev/resend/convex.config.js"
 
 // Set these per deployment with `npx convex env set NAME value`.
@@ -28,5 +29,6 @@ const app = defineApp({
 app.use(auth)
 app.use(authEmail)
 app.use(resend)
+app.use(rateLimiter)
 
 export default app

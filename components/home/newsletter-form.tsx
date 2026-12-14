@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 
 import { cx } from "@/lib/cx"
 
@@ -8,6 +8,7 @@ type Status =
   | { kind: "idle" }
   | { kind: "submitting" }
   | { kind: "success" }
+  | { kind: "limited"; seconds: number }
   | { kind: "invalid"; message: string }
   | { kind: "error"; message: string }
 
@@ -31,8 +32,18 @@ export function NewsletterForm() {
   const inputId = useId()
   const messageId = useId()
 
+  useEffect(() => {
+    if (status.kind !== "limited") return
+    const timer = setTimeout(
+      () => setStatus({ kind: "idle" }),
+      status.seconds * 1000
+    )
+    return () => clearTimeout(timer)
+  }, [status])
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (status.kind === "submitting" || status.kind === "limited") return
     const formElement = event.currentTarget
     const form = new FormData(formElement)
     const email = String(form.get("email") ?? "").trim()
@@ -54,6 +65,11 @@ export function NewsletterForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, company }),
       })
+      if (res.status === 429) {
+        const seconds = Number(res.headers.get("Retry-After"))
+        setStatus({ kind: "limited", seconds: seconds > 0 ? seconds : 60 })
+        return
+      }
       const data: { ok?: boolean; reason?: string } = await res
         .json()
         .catch(() => ({}))
@@ -103,7 +119,7 @@ export function NewsletterForm() {
           placeholder="you@example.com"
           aria-invalid={invalid || undefined}
           aria-describedby={messageId}
-          disabled={submitting}
+          disabled={submitting || status.kind === "limited"}
           onChange={() => invalid && setStatus({ kind: "idle" })}
           className={cx(
             "h-13 w-full min-w-0 rounded-[3px] border bg-background px-4 text-base text-text-primary transition-colors placeholder:text-text-secondary/70 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 sm:flex-1",
@@ -131,7 +147,7 @@ export function NewsletterForm() {
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || status.kind === "limited"}
           className="h-13 shrink-0 rounded-[3px] bg-primary px-7 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-primary-strong disabled:cursor-progress disabled:opacity-70"
         >
           {submitting ? "Subscribing…" : "Subscribe"}
@@ -146,6 +162,12 @@ export function NewsletterForm() {
           >
             <span aria-hidden="true">!</span>
             {status.message}
+          </p>
+        )}
+        {status.kind === "limited" && (
+          <p className="mt-3 text-sm text-text-secondary">
+            Too many attempts. Try again in {status.seconds}{" "}
+            {status.seconds === 1 ? "second" : "seconds"}.
           </p>
         )}
         {status.kind === "success" && (

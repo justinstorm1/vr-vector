@@ -80,6 +80,8 @@ The design tokens are CSS variables at the top of `app/globals.css` (`--backgrou
 
 ## Newsletter
 
+Convex limits signup requests to five per IP per one-minute window across server instances. The route hashes the address before sending it to Convex. Outside Vercel, configure the reverse proxy to overwrite `X-Forwarded-For`. Requests without a client address share a limit.
+
 The signup form posts to `/api/subscribe`, which forwards the address to one provider. **Nothing is simulated.** Until a provider is configured, the endpoint returns `503 not_configured` and the form tells visitors that signups aren't open yet and their address wasn't saved.
 
 1. Pick a provider and set `NEWSLETTER_PROVIDER` plus that provider's variables:

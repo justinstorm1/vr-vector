@@ -17,6 +17,7 @@ import type * as lib_admin from "../lib/admin.js";
 import type * as lib_articleEmail from "../lib/articleEmail.js";
 import type * as media from "../media.js";
 import type * as newsletter from "../newsletter.js";
+import type * as subscriptions from "../subscriptions.js";
 import type * as users from "../users.js";
 
 import type {
@@ -35,6 +36,7 @@ declare const fullApi: ApiFromModules<{
   "lib/articleEmail": typeof lib_articleEmail;
   media: typeof media;
   newsletter: typeof newsletter;
+  subscriptions: typeof subscriptions;
   users: typeof users;
 }>;
 
@@ -68,4 +70,5 @@ export declare const components: {
   auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
   authEmail: import("@convex-dev/auth/components/email/_generated/component.js").ComponentApi<"authEmail">;
   resend: import("@convex-dev/resend/_generated/component.js").ComponentApi<"resend">;
+  rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
 };

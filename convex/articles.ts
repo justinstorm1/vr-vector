@@ -233,7 +233,6 @@ export const newsletterSettings = query({
       MAILING_ADDRESS: env.MAILING_ADDRESS,
     }
     return {
-      autoSend: env.NEWSLETTER_AUTO_SEND === "true",
       missing: Object.entries(required)
         .filter(([, value]) => !value)
         .map(([name]) => name),

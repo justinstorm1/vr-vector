@@ -20,8 +20,6 @@ const app = defineApp({
     EMAIL_FROM: v.optional(v.string()),
     /** Postal address shown in the newsletter footer (required by anti-spam law). */
     MAILING_ADDRESS: v.optional(v.string()),
-    /** "true" sends the article email on publish. Otherwise a draft is created in Resend. */
-    NEWSLETTER_AUTO_SEND: v.optional(v.literal("true")),
   },
 })
 

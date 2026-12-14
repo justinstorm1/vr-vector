@@ -33,7 +33,6 @@ type Env = {
   readonly ADMIN_EMAILS: string | undefined;
   readonly EMAIL_FROM: string | undefined;
   readonly MAILING_ADDRESS: string | undefined;
-  readonly NEWSLETTER_AUTO_SEND: "true" | undefined;
   readonly RESEND_API_KEY: string | undefined;
   readonly RESEND_SEGMENT_ID: string | undefined;
   readonly SITE_URL: string | undefined;

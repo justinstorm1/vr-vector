@@ -255,9 +255,7 @@ function NewsletterField({
         <Checkbox checked={checked} onChange={onChange}>
           Email subscribers when published
           <span className="mt-1 block text-[0.8125rem] text-text-secondary">
-            {settings?.autoSend
-              ? "Sends once to the VR Vector Newsletter segment."
-              : "Creates a draft broadcast in Resend for you to review and send."}
+            Sends once to newsletter subscribers as soon as the article is live.
           </span>
         </Checkbox>
         {checked && settings && settings.missing.length > 0 && (

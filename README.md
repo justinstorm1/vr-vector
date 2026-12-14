@@ -118,7 +118,7 @@ To add another provider, add an entry to the `providers` map in `lib/newsletter/
 
 Articles live in [Convex](https://convex.dev). Admins manage them at `/admin`: write an article in the rich-text editor, or import a link to an article published elsewhere. Written articles go live at `/articles/<slug>`; imported links appear on the articles page and open the original site.
 
-Each article has an **Email subscribers when published** checkbox (on by default for written articles, off for imported links). When it is on, the first publish creates the newsletter email in Resend. It never sends twice for the same article.
+Each article has an **Email subscribers when published** checkbox (on by default for written articles, off for imported links). When it is on, Resend sends the newsletter immediately when the article goes live. It never sends twice for the same article.
 
 ### First-time setup
 
@@ -142,7 +142,6 @@ Each article has an **Email subscribers when published** checkbox (on by default
    | `RESEND_SEGMENT_ID`    | The "VR Vector Newsletter" segment.                                                                                                     |
    | `EMAIL_FROM`           | Sender. Must be on a domain verified in Resend.                                                                                         |
    | `MAILING_ADDRESS`      | Postal address in the newsletter footer, required by anti-spam law.                                                                     |
-   | `NEWSLETTER_AUTO_SEND` | Optional. Set to `true` to send on publish. Without it, publishing creates a **draft** broadcast to review and send in Resend.          |
 
 3. Run `npm run dev`, open `/sign-in`, enter an address from `ADMIN_EMAILS` and open the emailed link in the same browser.
 

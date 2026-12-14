@@ -228,9 +228,9 @@ export function renderArticleEmail(a: ArticleEmailInput): string {
         <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#080D16">
 
           <tr>
-            <td class="header">
+            <td class="header" bgcolor="#080D16" style="background-color:#080D16;">
               <a href="${site}" style="text-decoration:none;">
-                <img class="logo" src="${site}/brand/header.png" width="180" alt="VR Vector">
+                <img class="logo" src="${site}/brand/newsletter.png" width="180" height="27" alt="VR Vector" style="display:block;width:180px;height:auto;color:#FFFFFF;font: bold 20px Arial,sans-serif;">
               </a>
             </td>
           </tr>

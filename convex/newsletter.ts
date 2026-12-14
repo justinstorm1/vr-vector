@@ -17,9 +17,6 @@ import {
  * Creates a Resend Broadcast of a newly published article to the
  * "VR Vector Newsletter" segment. Queued by convex/articles.ts the first
  * time an article with "Email subscribers" ticked goes live.
- *
- * By default the Broadcast is a draft to review and send in Resend. Set
- * NEWSLETTER_AUTO_SEND=true on the Convex deployment to send immediately.
  */
 export const sendArticle = internalAction({
   args: { articleId: v.id("articles") },
@@ -91,9 +88,9 @@ export const sendArticle = internalAction({
       mailingAddress: env.MAILING_ADDRESS ?? "",
     })
 
-    const autoSend = env.NEWSLETTER_AUTO_SEND === "true"
     const resend = new Resend(apiKey)
-    const broadcast = {
+    const { data, error } = await resend.broadcasts.create({
+      send: true,
       name: `article:${article.slug ?? article._id}`,
       segmentId,
       from,
@@ -101,17 +98,14 @@ export const sendArticle = internalAction({
       previewText: summary,
       html,
       text: renderArticleText(article.title, summary, url),
-    }
-    const { data, error } = autoSend
-      ? await resend.broadcasts.create({ ...broadcast, send: true })
-      : await resend.broadcasts.create(broadcast)
+    })
     if (error || !data) {
       await fail(error?.message ?? "Resend did not create the broadcast.")
       return
     }
     await ctx.runMutation(internal.articles.setEmailResult, {
       id: articleId,
-      emailStatus: autoSend ? "sent" : "draft",
+      emailStatus: "sent",
       broadcastId: data.id,
     })
   },

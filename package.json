@@ -12,6 +12,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@convex-dev/auth": "^2.1.0",
+    "@convex-dev/resend": "^0.2.10",
+    "@tiptap/extension-text-align": "^3.35.2",
+    "@tiptap/extension-text-style": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "convex": "^1.51.2",
+    "lucide-react": "^1.91.0",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -1,0 +1,133 @@
+/* VR Vector email styles
+   Paste inside <style> in the <head> of your email HTML.
+   Email-safe: hex colours only, no CSS variables, flexbox, grid or web fonts. */
+
+:root { color-scheme: dark; supported-color-schemes: dark; }
+
+body, table, td, p, a, li, blockquote {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  background-color: #080D16;
+  color: #F4F7FB;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+table { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+img { border: 0; outline: none; text-decoration: none; display: block; max-width: 100%; height: auto; -ms-interpolation-mode: bicubic; }
+
+/* Layout */
+.wrapper { width: 100%; background-color: #080D16; padding: 32px 0; }
+.container { width: 100%; max-width: 600px; margin: 0 auto; background-color: #080D16; }
+.section { padding: 32px 40px; }
+.pad { padding-left: 40px; padding-right: 40px; }
+.card { background-color: #111B2B; border: 1px solid #223047; border-radius: 4px; padding: 28px; }
+
+/* Header */
+.header { padding: 32px 40px 24px; border-bottom: 1px solid #223047; }
+.logo { width: 180px; height: auto; }
+
+/* Type */
+h1, h2, h3 {
+  margin: 0 0 16px;
+  color: #F4F7FB;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+h1 { font-size: 34px; }
+h2 { font-size: 26px; }
+h3 { font-size: 20px; }
+p { margin: 0 0 16px; color: #98A6BA; font-size: 16px; line-height: 1.65; }
+.lead { color: #F4F7FB; font-size: 19px; line-height: 1.55; }
+.eyebrow {
+  margin: 0 0 12px;
+  color: #98A6BA;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.accent { color: #00D4F0; }
+.muted { color: #98A6BA; }
+.small { font-size: 13px; line-height: 1.6; }
+
+a { color: #00D4F0; text-decoration: underline; }
+a:hover { color: #5BE5F7; }
+
+ul, ol { margin: 0 0 16px; padding-left: 22px; color: #98A6BA; }
+li { margin: 0 0 8px; }
+
+blockquote {
+  margin: 0 0 16px;
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid #00D4F0;
+  color: #F4F7FB;
+  font-style: italic;
+}
+
+code {
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  background-color: #182438;
+  color: #F4F7FB;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Buttons: use on an <a> tag */
+.button {
+  display: inline-block;
+  background-color: #00D4F0;
+  color: #080D16 !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+  padding: 15px 26px;
+  border-radius: 3px;
+}
+.button-outline {
+  display: inline-block;
+  background-color: transparent;
+  color: #00D4F0 !important;
+  border: 1px solid #00D4F0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+  padding: 14px 25px;
+  border-radius: 3px;
+}
+
+.divider { height: 1px; line-height: 1px; font-size: 1px; background-color: #223047; border: 0; margin: 24px 0; }
+
+/* Footer */
+.footer { padding: 24px 40px 40px; border-top: 1px solid #223047; }
+.footer p { color: #98A6BA; font-size: 12px; line-height: 1.6; margin: 0 0 8px; }
+.footer a { color: #98A6BA; }
+
+/* Mobile */
+@media only screen and (max-width: 620px) {
+  .wrapper { padding: 0 !important; }
+  .section, .header, .footer, .pad { padding-left: 24px !important; padding-right: 24px !important; }
+  .card { padding: 22px !important; }
+  h1 { font-size: 28px !important; }
+  h2 { font-size: 22px !important; }
+  .lead { font-size: 17px !important; }
+  .button, .button-outline { display: block !important; text-align: center !important; }
+}
+
+/* Keep brand colours when the client is in dark mode */
+@media (prefers-color-scheme: dark) {
+  body, .wrapper, .container { background-color: #080D16 !important; }
+  .card { background-color: #111B2B !important; }
+}

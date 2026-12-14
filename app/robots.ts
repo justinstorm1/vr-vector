@@ -4,7 +4,11 @@ import { siteConfig } from "@/lib/site-config"
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/api/", "/admin", "/sign-in", "/auth/", "/articles/preview"],
+    },
     sitemap: `${siteConfig.url}/sitemap.xml`,
   }
 }

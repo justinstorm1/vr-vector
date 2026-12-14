@@ -52,13 +52,13 @@ When the full site launches, add new routes (for example `app/(site)/coverage/[s
 
 Most changes happen in **`lib/site-config.ts`**:
 
-| Setting | Purpose |
-| --- | --- |
-| `url` | Canonical site URL used in metadata, sitemap and OG tags |
-| `description`, `tagline` | Hero copy and SEO description |
-| `contactEmail` | Adds a footer **Contact** link. Hidden when empty |
+| Setting                         | Purpose                                                                                                                                       |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `url`                           | Canonical site URL used in metadata, sitemap and OG tags                                                                                      |
+| `description`, `tagline`        | Hero copy and SEO description                                                                                                                 |
+| `contactEmail`                  | Adds a footer **Contact** link. Hidden when empty                                                                                             |
 | `social.x / youtube / linkedin` | Footer social links. **Each link is hidden until a URL is set.** `social.x.handle` (for example `@vrvector`) is also used for X card metadata |
-| `company` | Footer line "A StormXR LLC brand." |
+| `company`                       | Footer line "A StormXR LLC brand."                                                                                                            |
 
 The copyright year updates automatically, even if the site isn't rebuilt.
 
@@ -84,14 +84,14 @@ The signup form posts to `/api/subscribe`, which forwards the address to one pro
 
 1. Pick a provider and set `NEWSLETTER_PROVIDER` plus that provider's variables:
 
-   | `NEWSLETTER_PROVIDER` | Required variables | Notes |
-   | --- | --- | --- |
-   | `resend` (default when `RESEND_API_KEY` is set) | `RESEND_API_KEY`, `RESEND_SEGMENT_ID` | Saves each signup as a Resend contact (email only) in the segment given by `RESEND_SEGMENT_ID` (the "VR Vector Newsletter" segment) using the official `resend` SDK. Email everyone with a Broadcast (see below) |
-   | `buttondown` | `BUTTONDOWN_API_KEY` | |
-   | `kit` | `KIT_API_KEY`, `KIT_FORM_ID` | Kit (ConvertKit) v4 API. Creates the subscriber, then adds them to the form |
-   | `mailchimp` | `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID` | The data center is read from the key suffix (for example `-us21`). Uses double opt-in (`pending`) |
-   | `beehiiv` | `BEEHIIV_API_KEY`, `BEEHIIV_PUBLICATION_ID` | Sends the welcome email |
-   | `webhook` | `NEWSLETTER_WEBHOOK_URL`, optional `NEWSLETTER_WEBHOOK_SECRET` | POSTs `{ "email", "source" }` as JSON, with the secret as a Bearer token. Works with Zapier, Make, n8n or your own API |
+   | `NEWSLETTER_PROVIDER`                           | Required variables                                             | Notes                                                                                                                                                                                                            |
+   | ----------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `resend` (default when `RESEND_API_KEY` is set) | `RESEND_API_KEY`, `RESEND_SEGMENT_ID`                          | Saves each signup as a Resend contact (email only) in the segment given by `RESEND_SEGMENT_ID` (the "VR Vector Newsletter" segment) using the official `resend` SDK. Email everyone with a Broadcast (see below) |
+   | `buttondown`                                    | `BUTTONDOWN_API_KEY`                                           |                                                                                                                                                                                                                  |
+   | `kit`                                           | `KIT_API_KEY`, `KIT_FORM_ID`                                   | Kit (ConvertKit) v4 API. Creates the subscriber, then adds them to the form                                                                                                                                      |
+   | `mailchimp`                                     | `MAILCHIMP_API_KEY`, `MAILCHIMP_AUDIENCE_ID`                   | The data center is read from the key suffix (for example `-us21`). Uses double opt-in (`pending`)                                                                                                                |
+   | `beehiiv`                                       | `BEEHIIV_API_KEY`, `BEEHIIV_PUBLICATION_ID`                    | Sends the welcome email                                                                                                                                                                                          |
+   | `webhook`                                       | `NEWSLETTER_WEBHOOK_URL`, optional `NEWSLETTER_WEBHOOK_SECRET` | POSTs `{ "email", "source" }` as JSON, with the secret as a Bearer token. Works with Zapier, Make, n8n or your own API                                                                                           |
 
 2. For local testing, put the variables in `.env.local` (git-ignored):
 
@@ -114,12 +114,77 @@ Keys are only read on the server and never reach the browser. The form validates
 
 To add another provider, add an entry to the `providers` map in `lib/newsletter/providers.ts`.
 
+## Admin and articles (Convex)
+
+Articles live in [Convex](https://convex.dev). Admins manage them at `/admin`: write an article in the rich-text editor, or import a link to an article published elsewhere. Written articles go live at `/articles/<slug>`; imported links appear on the articles page and open the original site.
+
+Each article has an **Email subscribers when published** checkbox (on by default for written articles, off for imported links). When it is on, the first publish creates the newsletter email in Resend. It never sends twice for the same article.
+
+### First-time setup
+
+1. Run `npx convex dev`. It asks you to log in and create a project (call it `vr-vector`; don't reuse another site's project, because deploying replaces that project's functions). Leave it running while you work: it pushes `convex/` on every save.
+2. Set the Convex environment variables. These live on Convex, not in `.env.local` or Vercel:
+
+   ```bash
+   npx convex env set ADMIN_EMAILS "you@example.com,other@example.com"
+   npx convex env set SITE_URL http://localhost:3000
+   npx convex env set RESEND_API_KEY        # paste the key when asked
+   npx convex env set RESEND_SEGMENT_ID 741aba4b-7cbf-4ed9-afc3-ca20c9099e66
+   npx convex env set EMAIL_FROM "VR Vector <hello@vrvector.com>"
+   npx convex env set MAILING_ADDRESS "StormXR LLC, street, city, state ZIP"
+   ```
+
+   | Variable               | Purpose                                                                                                                                 |
+   | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+   | `ADMIN_EMAILS`         | Who can sign in to `/admin`. Anyone else is refused at sign-in, and every admin function checks this list again.                        |
+   | `SITE_URL`             | Origin used in sign-in links and newsletter links. `http://localhost:3000` on the dev deployment, `https://vrvector.com` on production. |
+   | `RESEND_API_KEY`       | Sends the sign-in emails and creates the newsletter broadcasts.                                                                         |
+   | `RESEND_SEGMENT_ID`    | The "VR Vector Newsletter" segment.                                                                                                     |
+   | `EMAIL_FROM`           | Sender. Must be on a domain verified in Resend.                                                                                         |
+   | `MAILING_ADDRESS`      | Postal address in the newsletter footer, required by anti-spam law.                                                                     |
+   | `NEWSLETTER_AUTO_SEND` | Optional. Set to `true` to send on publish. Without it, publishing creates a **draft** broadcast to review and send in Resend.          |
+
+3. Run `npm run dev`, open `/sign-in`, enter an address from `ADMIN_EMAILS` and open the emailed link in the same browser.
+
+### Admin
+
+- **Dashboard** (`/admin`): every article with search, filters and quick publish, unpublish, edit and delete.
+- **New article** (`/admin/articles/new`): write one, or paste a link and the title, summary, image, author and date fill in.
+- **Statuses**: draft, published, or scheduled for a date and time (published automatically, to the minute).
+- **Preview**: opens the article as readers will see it in another tab and updates as you type.
+- **Categories** (`/admin/categories`): add, rename (moves every article) and delete.
+- **Activity** (`/admin/activity`): who changed what.
+
+### Public pages
+
+- `/articles`: all articles, with search and category filters.
+- `/articles/<slug>`: one article, with its share image.
+- `/articles/category/<slug>` and `/articles/tag/<slug>`.
+- `/articles/feed.xml`: the RSS feed.
+
+Pages are cached for up to a minute, so a newly published article can take about a minute to appear.
+
+### How it fits together
+
+- `convex/schema.ts`: the `articles`, `categories`, `media`, `activity` and `users` tables.
+- `convex/articles.ts`: public queries for the site and admin functions (each starts with `requireAdmin`). Publishing, including scheduled publishing, queues the email once per article.
+- `convex/categories.ts`, `convex/media.ts`, `convex/activity.ts`: categories, uploads and the activity log.
+- `convex/newsletter.ts`: creates the Resend broadcast. The email markup is in `convex/lib/articleEmail.ts`, which mirrors `emails/new-article.html`.
+- `convex/auth.ts`, `convex/users.ts`, `convex/lib/admin.ts`: sign-in with an emailed link (Convex Auth) and the admin check.
+- `proxy.ts`: sends signed-out visitors from `/admin` to `/sign-in`. The admin layout and the Convex functions do the real checks.
+- `app/api/article-meta`: reads a link's details for the importer. Admins only; it refuses non-https links and private network addresses.
+- `app/(admin)`: the sign-in and admin pages. `components/admin`: the editor and forms.
+- `app/(site)/articles`, `components/articles`, `lib/articles.ts`: the public pages.
+
+Uploads are stored in Convex file storage, and deleting an article deletes its uploads. Don't delete an article after its email has gone out, or the images in that email stop loading.
+
 ## Deploy to Vercel
 
 1. Push the repository to GitHub, GitLab or Bitbucket.
 2. In Vercel, choose **Add New → Project** and import the repository. The framework preset (Next.js) and build settings are detected automatically.
 3. Add any newsletter environment variables.
-4. Deploy, then add `vrvector.com` under **Project → Settings → Domains** and follow the DNS instructions.
+4. For Convex: in the Convex dashboard, open the production deployment, set the same Convex variables as above (with `SITE_URL=https://vrvector.com`), and generate a deploy key. In Vercel, add it as `CONVEX_DEPLOY_KEY` and change the build command to `npx convex deploy --cmd 'npm run build'`. Each deploy then pushes `convex/` and builds the site against the production deployment.
+5. Deploy, then add `vrvector.com` under **Project → Settings → Domains** and follow the DNS instructions.
 
 If the production domain changes, update `url` in `lib/site-config.ts` so canonical URLs, the sitemap and social images point to the right place.
 
@@ -127,8 +192,8 @@ If the production domain changes, update `url` in `lib/site-config.ts` so canoni
 
 - Semantic landmarks, a skip link, visible focus styles and keyboard-reachable controls
 - Text colors meet WCAG AA against the navy background
-- The hero visualization is a decorative Canvas 2D drawing (hidden from assistive tech). It pauses when offscreen or the tab is hidden, caps its frame rate on touch devices, limits pixel density on large displays, and shows a single still frame when `prefers-reduced-motion` is set
-- All pages are statically prerendered except the subscribe endpoint
+- The hero backdrop is a decorative SVG (hidden from assistive tech) whose slow zoom stops when `prefers-reduced-motion` is set
+- The home and privacy pages are statically prerendered. Articles are read from Convex on each request, so a published article appears immediately
 
 ## Privacy page
 

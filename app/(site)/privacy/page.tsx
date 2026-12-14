@@ -1,83 +1,92 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { LegalPage } from "@/components/layout/legal-page"
 import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description: `How ${siteConfig.name} handles the information you share with it.`,
-  alternates: { canonical: "/privacy" },
+  title: "Privacy Policy",
+  description:
+    "How VR Vector handles browsing data, newsletter subscriptions and sign-in information, and how to make a privacy request.",
+  alternates: { canonical: siteConfig.privacyHref },
 }
 
-/*
- * Plain-language starting point that reflects how this site works today.
- * Review it (ideally with legal counsel) whenever you add analytics,
- * advertising, a store, or a new newsletter provider.
- */
 export default function PrivacyPage() {
   return (
-    <article className="container-page pt-[calc(var(--header-height)+4rem)] pb-24 sm:pb-32">
-      <div className="max-w-2xl">
-        <p className="flex items-center gap-3 eyebrow">
-          <span aria-hidden="true" className="h-px w-8 bg-primary" />
-          Legal
+    <LegalPage title="Privacy Policy">
+      <p>
+        {siteConfig.company} operates {siteConfig.name}. You can read our
+        articles without creating an account or joining our newsletter. This
+        policy explains what happens when you visit, subscribe or sign in.
+      </p>
+      <section>
+        <h2>When you visit</h2>
+        <p>
+          Our hosting and database providers, Vercel and Convex, process
+          requests to load pages, articles and images. These requests may
+          include your IP address, browser information, the page requested and
+          the time of your visit. We use this information to deliver the site,
+          troubleshoot errors and prevent abuse.
         </p>
-        <h1 className="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
-          Privacy
-        </h1>
-
-        <div className="mt-10 space-y-8 text-lg leading-[1.75] text-text-secondary [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:tracking-[-0.01em] [&_h2]:text-text-primary">
-          <section>
-            <h2>The short version</h2>
-            <p>
-              {siteConfig.name} collects as little as possible. If you subscribe
-              to the newsletter, your email address is used only to send you{" "}
-              {siteConfig.name} updates, and you can unsubscribe at any time
-              using the link in every email.
-            </p>
-          </section>
-          <section>
-            <h2>Newsletter</h2>
-            <p>
-              When you subscribe, your email address is sent to the email
-              service that delivers the newsletter. It is not sold or shared for
-              advertising.
-            </p>
-          </section>
-          <section>
-            <h2>Who runs this site</h2>
-            <p>
-              {siteConfig.name} is operated by {siteConfig.company}.
-              {siteConfig.contactEmail ? (
-                <>
-                  {" "}
-                  Questions about your data can be sent to{" "}
-                  <a
-                    href={`mailto:${siteConfig.contactEmail}`}
-                    className="text-text-primary underline decoration-border underline-offset-4 hover:decoration-primary"
-                  >
-                    {siteConfig.contactEmail}
-                  </a>
-                  .
-                </>
-              ) : null}
-            </p>
-          </section>
-        </div>
-
-        <Link
-          href="/"
-          className="group mt-14 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-primary"
-        >
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:-translate-x-0.5"
-          >
-            &larr;
-          </span>
-          <span className="link-underline">Back to {siteConfig.name}</span>
-        </Link>
-      </div>
-    </article>
+      </section>
+      <section>
+        <h2>Newsletter and unsubscribe requests</h2>
+        <p>
+          When you subscribe, we send your email address to Resend to manage
+          your subscription and deliver VR Vector updates. We don’t sell your
+          address or share it for advertising. To stop receiving updates, use
+          the unsubscribe link in any newsletter. We may keep a record of your
+          opt-out so we can honor it.
+        </p>
+      </section>
+      <section>
+        <h2>Signup protection</h2>
+        <p>
+          When you submit the signup form, our server creates a code from your
+          IP address using a process called hashing. We send that code to Convex
+          to count recent attempts from the same address and limit repeated
+          submissions.
+        </p>
+      </section>
+      <section>
+        <h2>Cookies, browser storage and admin access</h2>
+        <p>
+          If you request an admin sign-in link, Convex processes the email
+          address you enter. Only approved addresses receive a link through
+          Resend. We use cookies and browser storage to verify sign-in links and
+          maintain sessions. For editors, the browser also stores article
+          previews, and we record administrative activity such as edits and
+          publication.
+        </p>
+      </section>
+      <section>
+        <h2>Embedded media and other websites</h2>
+        <p>
+          Some articles load images or videos from other sites, including
+          YouTube and Vimeo. When your browser loads that content, the provider
+          may receive your IP address and browser details or use cookies. Those
+          providers and the websites you visit through our links have their own
+          privacy policies.
+        </p>
+      </section>
+      <section>
+        <h2>Your choices and privacy requests</h2>
+        <p>
+          You can clear cookies and site data in your browser, which may sign
+          you out. To ask for a copy, correction or deletion of your
+          information, contact us below. For newsletter requests, write from the
+          address you used to subscribe. We may need to verify your request
+          before acting on it. Your rights depend on where you live.
+        </p>
+      </section>
+      <section>
+        <h2>Policy updates</h2>
+        <p>
+          We’ll post changes here and update the date above. Our{" "}
+          <Link href={siteConfig.termsHref}>Terms of Use</Link> explain how you
+          can use and share our content.
+        </p>
+      </section>
+    </LegalPage>
   )
 }

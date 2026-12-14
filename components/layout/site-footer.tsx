@@ -15,7 +15,8 @@ export function SiteFooter() {
           external: false,
         }
       : null,
-    { label: "Privacy", href: siteConfig.privacyHref, external: false },
+    { label: "Privacy Policy", href: siteConfig.privacyHref, external: false },
+    { label: "Terms of Use", href: siteConfig.termsHref, external: false },
     ...configuredSocialLinks().map((s) => ({
       label: s.label,
       href: s.url,

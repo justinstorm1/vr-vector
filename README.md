@@ -138,7 +138,7 @@ Each article has an **Email subscribers when published** checkbox (on by default
 
    | Variable               | Purpose                                                                                                                                 |
    | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-   | `ADMIN_EMAILS`         | Who can sign in to `/admin`. Anyone else is refused at sign-in, and every admin function checks this list again.                        |
+   | `ADMIN_EMAILS`         | Only listed addresses receive sign-in links. Sign-in and every admin function check this list again.                        |
    | `SITE_URL`             | Origin used in sign-in links and newsletter links. `http://localhost:3000` on the dev deployment, `https://vrvector.com` on production. |
    | `RESEND_API_KEY`       | Sends the sign-in emails and creates the newsletter broadcasts.                                                                         |
    | `RESEND_SEGMENT_ID`    | The "VR Vector Newsletter" segment.                                                                                                     |

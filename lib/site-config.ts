@@ -36,6 +36,8 @@ export const siteConfig = {
 
   subscribeHref: "/#subscribe",
   privacyHref: "/privacy",
+  termsHref: "/terms",
+  legalEmail: "hello@vrvector.com",
 } as const
 
 export type SiteConfig = typeof siteConfig

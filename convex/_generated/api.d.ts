@@ -9,6 +9,7 @@
  */
 
 import type * as activity from "../activity.js";
+import type * as adminEmail from "../adminEmail.js";
 import type * as articles from "../articles.js";
 import type * as auth from "../auth.js";
 import type * as categories from "../categories.js";
@@ -28,6 +29,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   activity: typeof activity;
+  adminEmail: typeof adminEmail;
   articles: typeof articles;
   auth: typeof auth;
   categories: typeof categories;

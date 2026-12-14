@@ -37,6 +37,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.5,
     })),
-    { url: url("/privacy"), changeFrequency: "yearly", priority: 0.2 },
+    {
+      url: url(siteConfig.privacyHref),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
+      url: url(siteConfig.termsHref),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
   ]
 }

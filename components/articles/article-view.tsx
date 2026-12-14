@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronRight, List } from "lucide-react"
+import { ArrowLeft, ArrowRight, ChevronRight, List } from "lucide-react"
 import Link from "next/link"
 
 import { ArticleCard } from "@/components/articles/article-card"
@@ -179,8 +179,14 @@ export function ArticleView({
                   href={articleHref(a)}
                   className={`group rounded-[4px] border border-border p-6 transition-colors hover:border-text-secondary ${right ? "sm:col-start-2 sm:text-right" : ""}`}
                 >
-                  <span className="eyebrow">
-                    {right ? `${label} →` : `← ${label}`}
+                  <span className="inline-flex items-center gap-2 eyebrow">
+                    {!right && (
+                      <ArrowLeft aria-hidden="true" className="size-4" />
+                    )}
+                    {label}
+                    {right && (
+                      <ArrowRight aria-hidden="true" className="size-4" />
+                    )}
                   </span>
                   <span className="mt-2 line-clamp-2 block leading-snug font-medium text-text-primary transition-colors group-hover:text-primary">
                     {a.title}

@@ -1,3 +1,5 @@
+import { ChevronDown } from "lucide-react"
+
 import { field } from "@/components/admin/styles"
 import { cx } from "@/lib/cx"
 
@@ -51,14 +53,16 @@ export function Select({
   ...props
 }: React.ComponentProps<"select">) {
   return (
-    <select
-      className={cx(
-        field,
-        "bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%2398a6ba%22 stroke-width=%222%22 viewBox=%220 0 24 24%22><path d=%22m6 9 6 6 6-6%22/></svg>')] appearance-none bg-position-[right_1rem_center] bg-no-repeat pr-10",
-        className
-      )}
-      {...props}
-    />
+    <div className="relative">
+      <select
+        className={cx(field, "appearance-none pr-10", className)}
+        {...props}
+      />
+      <ChevronDown
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-text-secondary"
+      />
+    </div>
   )
 }
 

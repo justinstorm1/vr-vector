@@ -4,7 +4,7 @@ const common = {
   viewBox: "0 0 48 48",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.25,
+  strokeWidth: 1.75,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
   "aria-hidden": true,
@@ -24,14 +24,14 @@ export function CoverageIcon({
     case "hardware":
       return (
         <svg {...common} className={className}>
-          <path d="M24 7 39 15.5v17L24 41 9 32.5v-17L24 7Z" />
+          <path d="M24 7 39 15.5v17L24 41 9 32.5v-17Z" />
           <path d="M9 15.5 24 24l15-8.5M24 24v17" />
           <ellipse
             cx="16.5"
-            cy="28.3"
-            rx="3.4"
-            ry="4.2"
-            transform="rotate(-30 16.5 28.3)"
+            cy="28"
+            rx="3.2"
+            ry="4"
+            transform="rotate(-30 16.5 28)"
             stroke="var(--primary)"
           />
         </svg>
@@ -40,39 +40,44 @@ export function CoverageIcon({
     case "apps":
       return (
         <svg {...common} className={className}>
-          <path d="M24 26 40 33 24 40 8 33 24 26Z" opacity="0.45" />
-          <path d="M24 17 40 24 24 31 8 24 24 17Z" opacity="0.75" />
-          <path d="M24 8 40 15 24 22 8 15 24 8Z" stroke="var(--primary)" />
+          <path d="M8 32 24 40 40 32" opacity="0.65" />
+          <path d="M8 24 24 32 40 24" />
+          <path d="M24 8 40 16 24 24 8 16Z" stroke="var(--primary)" />
         </svg>
       )
     // Three rotation rings around a point: movement in every direction.
     case "fitness":
       return (
         <svg {...common} className={className}>
-          <ellipse cx="24" cy="24" rx="16" ry="5.5" />
-          <ellipse cx="24" cy="24" rx="5.5" ry="16" />
           <ellipse
             cx="24"
             cy="24"
-            rx="16"
-            ry="5.5"
-            transform="rotate(-50 24 24)"
-            stroke="var(--primary)"
+            rx="17"
+            ry="6"
+            transform="rotate(60 24 24)"
           />
-          <path d="m35.6 12.8 1.9-1.6.3 2.5" stroke="var(--primary)" />
-          <circle cx="24" cy="24" r="1.6" fill="currentColor" stroke="none" />
+          <ellipse
+            cx="24"
+            cy="24"
+            rx="17"
+            ry="6"
+            transform="rotate(-60 24 24)"
+          />
+          <ellipse cx="24" cy="24" rx="17" ry="6" stroke="var(--primary)" />
+          <circle cx="24" cy="24" r="2" fill="currentColor" stroke="none" />
         </svg>
       )
-    // A wraparound screen with the viewer at its centre.
+    // A panoramic screen with a central play button.
     case "entertainment":
       return (
         <svg {...common} className={className}>
-          <path d="M6 14c11-5 25-5 36 0" />
-          <path d="M6 32c11 5 25 5 36 0" />
-          <path d="M6 14v18M42 14v18" />
-          <path d="M15 11.3v23.4M24 10.2v26.6M33 11.3v23.4" opacity="0.35" />
-          <path d="M24 30 17 27M24 30l7-3" stroke="var(--primary)" />
-          <circle cx="24" cy="30" r="1.6" fill="var(--primary)" stroke="none" />
+          <path d="M7 14Q24 6 41 14V34Q24 42 7 34Z" />
+          <path d="M16 11v26M32 11v26" opacity="0.45" />
+          <path
+            d="M21 19 29 24 21 29Z"
+            fill="var(--primary)"
+            stroke="var(--primary)"
+          />
         </svg>
       )
   }

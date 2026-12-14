@@ -1,5 +1,6 @@
 "use client"
 
+import { Check, CircleAlert } from "lucide-react"
 import { useEffect, useId, useRef, useState } from "react"
 
 import { cx } from "@/lib/cx"
@@ -160,7 +161,10 @@ export function NewsletterForm() {
             role="alert"
             className="mt-3 flex gap-2 text-sm leading-relaxed text-danger"
           >
-            <span aria-hidden="true">!</span>
+            <CircleAlert
+              aria-hidden="true"
+              className="mt-0.5 size-4 shrink-0"
+            />
             {status.message}
           </p>
         )}
@@ -175,7 +179,7 @@ export function NewsletterForm() {
             role="status"
             className="mt-3 flex gap-2 text-sm leading-relaxed text-primary"
           >
-            <span aria-hidden="true">&#10003;</span>
+            <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             {MESSAGES.success}
           </p>
         )}

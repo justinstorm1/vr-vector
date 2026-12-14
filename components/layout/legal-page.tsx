@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
 
@@ -41,7 +42,7 @@ export function LegalPage({
           href="/"
           className="mt-14 inline-flex items-center gap-2 font-medium text-primary"
         >
-          <span aria-hidden="true">&larr;</span>
+          <ArrowLeft aria-hidden="true" className="size-4" />
           <span className="link-underline">Back to {siteConfig.name}</span>
         </Link>
       </div>

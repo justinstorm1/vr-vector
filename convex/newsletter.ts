@@ -93,7 +93,7 @@ export const sendArticle = internalAction({
       send: true,
       name: `article:${article.slug ?? article._id}`,
       segmentId,
-      from,
+      from: `VR Vector <${from}>`,
       subject: article.title,
       previewText: summary,
       html,

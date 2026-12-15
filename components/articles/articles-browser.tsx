@@ -97,7 +97,7 @@ export function ArticlesBrowser({
 
   const chip = (active: boolean) =>
     cx(
-      "shrink-0 rounded-[3px] border px-3.5 py-1.5 text-sm whitespace-nowrap transition-colors",
+      "pressable shrink-0 rounded-[3px] border px-3.5 py-1.5 text-sm whitespace-nowrap",
       active
         ? "border-primary bg-primary text-background"
         : "border-border text-text-secondary hover:border-text-secondary hover:text-text-primary"
@@ -127,7 +127,7 @@ export function ArticlesBrowser({
             }}
             placeholder="Search articles"
             aria-label="Search articles"
-            className="h-11 w-full rounded-[3px] border border-border bg-surface/60 pr-20 pl-11 text-[0.9375rem] text-text-primary transition-colors outline-none placeholder:text-text-secondary/70 focus:border-primary [&::-webkit-search-cancel-button]:hidden"
+            className="h-11 w-full rounded-[3px] border border-border bg-surface/60 pr-20 pl-11 text-[0.9375rem] text-text-primary transition-[color,background-color,border-color] placeholder:text-text-secondary/70 focus:border-primary [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
             <button
@@ -136,7 +136,7 @@ export function ArticlesBrowser({
                 setQuery("")
                 searchRef.current?.focus()
               }}
-              className="absolute top-1/2 right-3 flex size-7 -translate-y-1/2 items-center justify-center rounded-[3px] text-text-secondary transition-colors hover:text-text-primary"
+              className="absolute top-1/2 right-3 flex size-7 -translate-y-1/2 items-center justify-center rounded-[3px] text-text-secondary hover:text-text-primary"
             >
               <X className="size-4" />
               <span className="sr-only">Clear search</span>
@@ -144,7 +144,7 @@ export function ArticlesBrowser({
           ) : (
             <kbd
               aria-hidden="true"
-              className="absolute top-1/2 right-4 hidden -translate-y-1/2 rounded-[3px] border border-border px-1.5 font-mono text-xs text-text-secondary sm:block"
+              className="absolute top-1/2 right-4 hidden -translate-y-1/2 rounded-[3px] border border-border px-1.5 font-mono text-[0.8125rem] text-text-secondary sm:block"
             >
               /
             </kbd>
@@ -213,7 +213,7 @@ export function ArticlesBrowser({
           <button
             type="button"
             onClick={() => setVisible((v) => v + PAGE_SIZE)}
-            className="inline-flex h-11 items-center gap-2 rounded-[3px] border border-border px-5 text-sm font-medium text-text-primary transition-colors hover:border-text-secondary"
+            className="inline-flex h-11 items-center gap-2 rounded-[3px] border border-border px-5 pressable text-sm font-medium text-text-primary hover:border-text-secondary"
           >
             Load more articles
             <ArrowDown aria-hidden="true" className="size-4" />

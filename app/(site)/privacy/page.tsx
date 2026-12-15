@@ -2,14 +2,15 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { LegalPage } from "@/components/layout/legal-page"
+import { pageMetadata } from "@/lib/metadata"
 import { siteConfig } from "@/lib/site-config"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How VR Vector handles browsing data, newsletter subscriptions and sign-in information, and how to make a privacy request.",
-  alternates: { canonical: siteConfig.privacyHref },
-}
+  path: siteConfig.privacyHref,
+})
 
 export default function PrivacyPage() {
   return (

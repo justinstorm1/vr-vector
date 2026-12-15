@@ -123,10 +123,10 @@ export function NewsletterForm() {
           disabled={submitting || status.kind === "limited"}
           onChange={() => invalid && setStatus({ kind: "idle" })}
           className={cx(
-            "h-13 w-full min-w-0 rounded-[3px] border bg-background px-4 text-base text-text-primary transition-colors placeholder:text-text-secondary/70 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 sm:flex-1",
+            "h-13 w-full min-w-0 rounded-[3px] border bg-background px-4 text-base text-text-primary transition-[color,background-color,border-color] placeholder:text-text-secondary/70 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 sm:flex-1",
             invalid
               ? "border-danger focus-visible:outline-danger"
-              : "border-border hover:border-text-secondary/60 focus-visible:border-primary"
+              : "border-border hover:border-text-secondary/60 focus-visible:border-primary focus-visible:outline-primary"
           )}
         />
 
@@ -149,7 +149,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={submitting || status.kind === "limited"}
-          className="h-13 shrink-0 rounded-[3px] bg-primary px-7 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-primary-strong disabled:cursor-progress disabled:opacity-70"
+          className="h-13 shrink-0 rounded-[3px] bg-primary px-7 text-[0.9375rem] font-semibold text-background pressable hover:bg-primary-strong disabled:cursor-progress disabled:opacity-70"
         >
           {submitting ? "Subscribing…" : "Subscribe"}
         </button>

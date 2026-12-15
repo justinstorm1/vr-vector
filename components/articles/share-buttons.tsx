@@ -4,7 +4,7 @@ import { Check, Link2, Mail, Share2 } from "lucide-react"
 import { useState, useSyncExternalStore } from "react"
 
 const pill =
-  "inline-flex h-9 items-center gap-2 rounded-[3px] border border-border px-3 text-sm text-text-secondary transition-colors hover:border-text-secondary hover:text-text-primary"
+  "inline-flex h-9 items-center gap-2 rounded-[3px] border border-border px-3 text-sm text-text-secondary pressable hover:border-text-secondary hover:text-text-primary"
 
 const noopSubscribe = () => () => {}
 
@@ -44,7 +44,7 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="eyebrow">Share</span>
+      <span className="label">Share</span>
       <ul className="flex flex-wrap gap-2">
         {networks.map((n) => (
           <li key={n.name}>

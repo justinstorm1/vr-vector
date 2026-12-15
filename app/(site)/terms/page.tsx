@@ -2,14 +2,15 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { LegalPage } from "@/components/layout/legal-page"
+import { pageMetadata } from "@/lib/metadata"
 import { siteConfig } from "@/lib/site-config"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
   description:
     "Rules for using VR Vector, sharing articles, subscribing to the newsletter and requesting permission to reuse content.",
-  alternates: { canonical: siteConfig.termsHref },
-}
+  path: siteConfig.termsHref,
+})
 
 export default function TermsPage() {
   return (

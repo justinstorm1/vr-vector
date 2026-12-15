@@ -64,7 +64,7 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <div className="container-page pb-10 text-xs leading-relaxed text-text-secondary/80">
+      <div className="container-page pb-10 text-[0.8125rem] leading-relaxed text-text-secondary">
         An independent publication. Not affiliated with or endorsed by any
         hardware manufacturer, platform, or media outlet.
       </div>

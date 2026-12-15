@@ -12,7 +12,7 @@ export const siteConfig = {
   url: "https://vrvector.com",
   description:
     "Independent coverage of VR hardware, immersive experiences, fitness, entertainment, and the people building what's next.",
-  tagline: "A New Perspective on Virtual Reality.",
+  tagline: "A New Perspective on Virtual Reality",
   locale: "en_US",
   company: "StormXR LLC",
 

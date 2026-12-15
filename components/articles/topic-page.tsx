@@ -13,6 +13,7 @@ import {
   type ArticleSummary,
 } from "@/lib/articles"
 import { getPublishedArticles } from "@/lib/convex-server"
+import { pageMetadata } from "@/lib/metadata"
 import { siteConfig } from "@/lib/site-config"
 
 export type TopicKind = "category" | "tag"
@@ -51,37 +52,27 @@ export async function topicMetadata(
   if (!topic) return { title: "Not found" }
   const count = topic.articles.length
   const description = `${count} ${count === 1 ? "article" : "articles"} on ${topic.name} from ${siteConfig.name}.`
-  const path = topicHref(kind, topic.name)
-  return {
+  return pageMetadata({
     title: titleOf(topic),
     description,
-    alternates: {
-      canonical: path,
-      types: { "application/rss+xml": FEED_PATH },
-    },
-    openGraph: { title: titleOf(topic), description, url: path },
-  }
+    path: topicHref(kind, topic.name),
+    alternates: { types: { "application/rss+xml": FEED_PATH } },
+  })
 }
 
 /** Page heading shared by the hub and the topic pages. */
 export function ArticlesHero({
-  eyebrow,
   title,
   description,
   children,
 }: {
-  eyebrow: string
   title: React.ReactNode
   description: string
   children?: React.ReactNode
 }) {
   return (
     <div className="container-page pt-[calc(var(--header-height)+4rem)] pb-12 sm:pb-16">
-      <p className="flex items-center gap-3 eyebrow">
-        <span aria-hidden="true" className="h-px w-8 bg-primary" />
-        {eyebrow}
-      </p>
-      <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
+      <h1 className="max-w-3xl text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-6xl">
         {title}
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary">
@@ -93,7 +84,7 @@ export function ArticlesHero({
 }
 
 const outlineButton =
-  "inline-flex h-11 items-center gap-2 rounded-[3px] border border-border px-4 text-sm font-medium text-text-primary transition-colors hover:border-text-secondary"
+  "inline-flex h-11 items-center gap-2 rounded-[3px] border border-border px-4 text-sm font-medium text-text-primary pressable hover:border-text-secondary"
 
 /** A category or tag page: every published article filed under it. */
 function TopicPage({ topic, others }: { topic: Topic; others: Topic[] }) {
@@ -101,7 +92,6 @@ function TopicPage({ topic, others }: { topic: Topic; others: Topic[] }) {
   return (
     <>
       <ArticlesHero
-        eyebrow={topic.kind === "category" ? "Category" : "Tag"}
         title={titleOf(topic)}
         description={`${count} ${count === 1 ? "article" : "articles"} from ${siteConfig.name}.`}
       >
@@ -127,7 +117,7 @@ function TopicPage({ topic, others }: { topic: Topic; others: Topic[] }) {
             }
             className="mt-20 border-t border-border pt-10"
           >
-            <h2 className="eyebrow">
+            <h2 className="font-display text-xl font-semibold tracking-[-0.01em]">
               {topic.kind === "category" ? "More categories" : "More tags"}
             </h2>
             <ul className="mt-5 flex flex-wrap gap-2">

@@ -69,9 +69,8 @@ export function ArticleView({
             <header className="mt-10">
               <Link
                 href={categoryHref(article.category)}
-                className="flex w-fit items-center gap-3 eyebrow transition-colors hover:text-text-primary"
+                className="label block w-fit text-primary transition-colors hover:text-primary-strong"
               >
-                <span aria-hidden="true" className="h-px w-8 bg-primary" />
                 {article.category}
               </Link>
               <h1 className="mt-5 text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
@@ -82,13 +81,11 @@ export function ArticleView({
                   {article.excerpt}
                 </p>
               )}
-              <p className="mt-8 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-text-secondary">
+              <p className="mt-8 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-text-secondary tabular-nums">
                 <span className="text-text-primary">By {article.author}</span>
-                <span aria-hidden="true">·</span>
                 <time dateTime={new Date(article.date).toISOString()}>
                   {formatArticleDate(article.date)}
                 </time>
-                <span aria-hidden="true">·</span>
                 <span>{readingMinutes(article.content)} min read</span>
               </p>
             </header>
@@ -110,7 +107,7 @@ export function ArticleView({
                 className="group/toc mb-12 rounded-[4px] border border-border bg-surface/50"
                 open
               >
-                <summary className="flex cursor-pointer list-none items-center gap-2.5 p-5 eyebrow transition-colors hover:text-text-primary [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-2.5 p-5 label transition-colors hover:text-text-primary [&::-webkit-details-marker]:hidden">
                   <List aria-hidden="true" className="size-4 text-primary" />
                   In this article
                   <ChevronRight
@@ -179,7 +176,7 @@ export function ArticleView({
                   href={articleHref(a)}
                   className={`group rounded-[4px] border border-border p-6 transition-colors hover:border-text-secondary ${right ? "sm:col-start-2 sm:text-right" : ""}`}
                 >
-                  <span className="inline-flex items-center gap-2 eyebrow">
+                  <span className="label inline-flex items-center gap-2">
                     {!right && (
                       <ArrowLeft aria-hidden="true" className="size-4" />
                     )}
@@ -203,8 +200,10 @@ export function ArticleView({
           aria-labelledby="keep-reading"
           className="container-page mt-24 sm:mt-32"
         >
-          <h2 id="keep-reading" className="flex items-center gap-3 eyebrow">
-            <span aria-hidden="true" className="h-px w-8 bg-primary" />
+          <h2
+            id="keep-reading"
+            className="text-2xl font-semibold tracking-[-0.02em] sm:text-3xl"
+          >
             Keep reading
           </h2>
           <div className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
@@ -226,14 +225,13 @@ export function SubscribeBand() {
     <section className="container-page mt-24 pb-24 sm:mt-32 sm:pb-32">
       <div className="flex flex-col items-start gap-6 rounded-[4px] border border-border bg-surface/50 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div>
-          <p className="eyebrow">Newsletter</p>
-          <p className="mt-3 max-w-xl font-display text-2xl font-semibold tracking-[-0.02em] text-text-primary">
+          <p className="max-w-xl font-display text-2xl font-semibold tracking-[-0.02em] text-text-primary">
             Get new {siteConfig.name} articles in your inbox.
           </p>
         </div>
         <Link
           href={siteConfig.subscribeHref}
-          className="inline-flex h-12 shrink-0 items-center rounded-[3px] bg-primary px-6 text-[0.9375rem] font-semibold text-background transition-colors hover:bg-primary-strong"
+          className="inline-flex h-12 shrink-0 items-center rounded-[3px] bg-primary px-6 text-[0.9375rem] font-semibold text-background pressable hover:bg-primary-strong"
         >
           Get updates
         </Link>

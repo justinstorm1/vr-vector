@@ -1,3 +1,9 @@
+/* Hallmark · v2.0.0 · verb: refine (polish, by request) · theme: VR Vector brand kept (by request) · genre: editorial · job: read, then subscribe · signature: the chevron vanishing point (hero, imageless covers) */
+/* critique: chrome went quiet (no tracked caps, no glow, no glass); colour now lives in the chevrons, the article images and the one cyan action */
+/* waive 48: legacy hex values stay in the :root token block only; Tailwind classes resolve through it */
+/* Cascade order shared with Astryx, which only the admin loads (app/(admin)/admin.css). */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ tokens */
@@ -53,6 +59,11 @@
 /* -------------------------------------------------------------------- base */
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 1rem);
@@ -73,6 +84,12 @@
     color: var(--text-primary);
   }
 
+  /* Set the ring colour before focus, so transition-colors (which includes
+     outline-color) can't fade it in: the ring appears instantly. */
+  * {
+    outline-color: var(--primary);
+  }
+
   :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
@@ -84,6 +101,14 @@
   h3 {
     font-family: var(--font-display);
     text-wrap: balance;
+    hanging-punctuation: first allow-end;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-variant-numeric: slashed-zero;
   }
 
   p {
@@ -123,14 +148,23 @@
   }
 }
 
-/* Small uppercase label used above headings */
-@utility eyebrow {
+/* Small label: body face, a step down, sentence case, untracked */
+@utility label {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--text-secondary);
+}
+
+/* A short press for buttons and button-like links */
+@utility pressable {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out-quart);
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 }
 
 /* Restrained link underline that reveals on hover */
@@ -145,18 +179,31 @@
   }
 }
 
-/* Faint engineering grid used behind a few sections */
-@utility grid-backdrop {
-  background-image:
-    linear-gradient(to right, rgb(34 48 71 / 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(34 48 71 / 0.35) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Left-to-right fade with a smoothstep curve instead of a linear ramp, so
+   the edge has no visible band where the fade starts and stops. */
+@utility mask-eased {
+  --fade-from: 5%;
+  --fade-to: 55%;
+  --ramp-x: calc(var(--fade-to) - var(--fade-from));
+  mask-image: linear-gradient(
+    to right,
+    rgb(0 0 0 / 0) var(--fade-from),
+    rgb(0 0 0 / 0.104) calc(var(--fade-from) + var(--ramp-x) * 0.2),
+    rgb(0 0 0 / 0.352) calc(var(--fade-from) + var(--ramp-x) * 0.4),
+    rgb(0 0 0 / 0.648) calc(var(--fade-from) + var(--ramp-x) * 0.6),
+    rgb(0 0 0 / 0.896) calc(var(--fade-from) + var(--ramp-x) * 0.8),
+    rgb(0 0 0 / 1) var(--fade-to)
+  );
+  @variant lg {
+    --fade-from: 30%;
+    --fade-to: 65%;
+  }
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -165,7 +212,7 @@
 }
 
 @utility animate-fade-up {
-  animation: fade-up 900ms var(--ease-out-quart) both;
+  animation: fade-up 600ms var(--ease-out-quart) both;
 }
 
 /* Seamless forward zoom through the hero chevrons. Scaling by the chevron
@@ -245,6 +292,10 @@
 .prose-article li::marker {
   color: var(--primary);
 }
+.prose-article :where(p, blockquote) {
+  hanging-punctuation: first allow-end;
+}
+
 .prose-article blockquote {
   border-left: 2px solid var(--primary);
   padding-left: 1.25em;

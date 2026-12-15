@@ -2,7 +2,7 @@ import { Logo } from "@/components/brand/logo"
 import { CoverageIcon } from "@/components/home/coverage-icons"
 import { coverageAreas } from "@/lib/coverage"
 
-/** Compact preview of what VR Vector will cover once it launches. */
+/** The four areas VR Vector covers, then the Athletics apparel teaser. */
 export function WhatsComing() {
   return (
     <section
@@ -10,9 +10,11 @@ export function WhatsComing() {
       className="py-20 sm:py-24 lg:py-28"
     >
       <div className="container-page">
-        <h2 id="coming-heading" className="flex items-center gap-3 eyebrow">
-          <span aria-hidden="true" className="h-px w-8 bg-primary" />
-          What&apos;s Coming
+        <h2
+          id="coming-heading"
+          className="text-3xl font-semibold tracking-[-0.02em] sm:text-4xl"
+        >
+          What we cover
         </h2>
 
         <ul className="mt-10 grid grid-cols-1 gap-px border-y border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
@@ -42,12 +44,8 @@ export function WhatsComing() {
           <p className="mt-8 max-w-md leading-relaxed text-text-secondary">
             Performance-inspired apparel for people who move in virtual worlds.
           </p>
-          <p className="mt-5 inline-flex items-center gap-2 border border-border px-3 py-1.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-text-secondary uppercase">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-primary"
-            />
-            Coming Soon
+          <p className="mt-5 rounded-[3px] border border-border px-2.5 py-1 text-sm font-medium text-text-secondary">
+            Coming soon
           </p>
         </div>
       </div>

@@ -1,5 +1,7 @@
 import { Hero } from "@/components/home/hero"
+import { LatestStories } from "@/components/home/latest-stories"
 import { WhatsComing } from "@/components/home/whats-coming"
+import { getPublishedArticles } from "@/lib/convex-server"
 import { configuredSocialLinks, siteConfig } from "@/lib/site-config"
 
 const jsonLd = {
@@ -27,7 +29,11 @@ const jsonLd = {
   ],
 }
 
-export default function HomePage() {
+// Articles come from Convex; refresh the prerendered page every minute.
+export const revalidate = 60
+
+export default async function HomePage() {
+  const articles = await getPublishedArticles()
   return (
     <>
       <script
@@ -37,6 +43,7 @@ export default function HomePage() {
         }}
       />
       <Hero />
+      <LatestStories articles={articles} />
       <WhatsComing />
     </>
   )

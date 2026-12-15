@@ -12,9 +12,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.25",
+    "@astryxdesign/theme-neutral": "^0.7.25",
     "@convex-dev/auth": "^2.1.0",
     "@convex-dev/rate-limiter": "^0.3.2",
     "@convex-dev/resend": "^0.2.10",
+    "@stylexjs/stylex": "^0.19.2",
     "@tiptap/extension-text-align": "^3.35.2",
     "@tiptap/extension-text-style": "^3.35.2",
     "@tiptap/extensions": "^3.35.2",
@@ -29,6 +32,7 @@
     "resend": "^6.44.0"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.25",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

@@ -26,13 +26,21 @@ export function SiteHeader() {
       className={cx(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300",
         scrolled
-          ? "border-border/80 bg-background/85 backdrop-blur-md"
-          : "border-transparent bg-background/30"
+          ? "border-border bg-background"
+          : "border-transparent bg-transparent"
       )}
     >
       <div className="container-page flex h-[var(--header-height)] items-center justify-between gap-4 sm:gap-6">
         <Link href="/" className="-m-1 shrink-0 p-1">
-          <Logo priority className="w-[124px] sm:w-[158px] md:w-[210px]" />
+          <Logo
+            variant="symbol"
+            priority
+            className="w-8 min-[380px]:hidden"
+          />
+          <Logo
+            priority
+            className="hidden w-[124px] min-[380px]:block sm:w-[158px] md:w-[210px]"
+          />
         </Link>
 
         <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-7">
@@ -50,9 +58,9 @@ export function SiteHeader() {
           </Link>
           <Link
             href={siteConfig.subscribeHref}
-            className="inline-flex h-9 items-center rounded-[3px] border border-primary/50 px-3 text-sm font-medium whitespace-nowrap text-primary transition-colors hover:border-primary hover:bg-primary hover:text-background sm:px-4"
+            className="inline-flex h-9 items-center rounded-[3px] border border-primary/50 px-3 text-sm font-medium whitespace-nowrap text-primary pressable hover:border-primary hover:bg-primary hover:text-background sm:px-4"
           >
-            Get Updates
+            Get updates
           </Link>
         </nav>
       </div>

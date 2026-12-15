@@ -14,11 +14,7 @@ export function LegalPage({
   return (
     <article className="container-page pt-[calc(var(--header-height)+4rem)] pb-24 sm:pb-32">
       <div className="max-w-2xl">
-        <p className="flex items-center gap-3 eyebrow">
-          <span aria-hidden="true" className="h-px w-8 bg-primary" />
-          Legal
-        </p>
-        <h1 className="mt-5 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+        <h1 className="text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
           {title}
         </h1>
         <p className="mt-4 text-sm text-text-secondary">

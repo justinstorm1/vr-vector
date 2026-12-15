@@ -60,22 +60,7 @@ export default async function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              gap: 16,
-              fontSize: 20,
-              fontWeight: 500,
-              letterSpacing: 3,
-              color: "#98A6BA",
-            }}
-          >
-            <div style={{ width: 36, height: 2, background: "#00D4F0" }} />
-            INDEPENDENT VR MEDIA · COMING SOON
-          </div>
-          <div
-            style={{
-              display: "flex",
               flexDirection: "column",
-              marginTop: 28,
               fontSize: 84,
               fontWeight: 600,
               lineHeight: 1,
@@ -85,8 +70,19 @@ export default async function OpenGraphImage() {
           >
             <span>A New Perspective</span>
             <span style={{ display: "flex" }}>
-              on&nbsp;<span style={{ color: "#00D4F0" }}>Virtual Reality</span>.
+              on&nbsp;<span style={{ color: "#00D4F0" }}>Virtual Reality</span>
             </span>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 32,
+              fontSize: 28,
+              fontWeight: 500,
+              color: "#98A6BA",
+            }}
+          >
+            Independent coverage of VR hardware, apps, fitness and entertainment
           </div>
         </div>
       </div>

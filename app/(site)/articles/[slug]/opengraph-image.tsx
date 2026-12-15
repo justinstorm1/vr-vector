@@ -30,7 +30,7 @@ export default async function Image({
   return renderArticleOg({
     eyebrow: article.category,
     title: article.title,
-    subtitle: `By ${article.author} · ${formatArticleDate(article.date)}`,
+    meta: [`By ${article.author}`, formatArticleDate(article.date)],
     background: article.headerImage && cachedImageUrl(article.headerImage),
   })
 }

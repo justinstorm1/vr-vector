@@ -35,12 +35,14 @@ async function loadBackground(url: string | undefined) {
 export async function renderArticleOg({
   eyebrow,
   title,
-  subtitle,
+  meta,
   background,
 }: {
+  /** Category, shown above the title. */
   eyebrow: string
   title: string
-  subtitle?: string
+  /** Short facts under the title (author, date), spaced apart, no dots. */
+  meta?: string[]
   /** Header image URL, shown dimmed behind the text. */
   background?: string
 }) {
@@ -71,7 +73,14 @@ export async function renderArticleOg({
           width={1200}
           height={630}
           alt=""
-          style={{ position: "absolute", inset: 0, objectFit: "cover" }}
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: 1200,
+            height: 630,
+            objectFit: "cover",
+          }}
         />
       ) : (
         <img
@@ -86,9 +95,13 @@ export async function renderArticleOg({
         <div
           style={{
             position: "absolute",
-            inset: 0,
+            top: 0,
+            left: 0,
+            width: 1200,
+            height: 630,
+            // The renderer ignores `inset`, so the size is set explicitly.
             background:
-              "linear-gradient(90deg, rgba(8,13,22,0.96) 0%, rgba(8,13,22,0.86) 55%, rgba(8,13,22,0.55) 100%)",
+              "linear-gradient(90deg, rgba(8,13,22,0.95) 0%, rgba(8,13,22,0.88) 60%, rgba(8,13,22,0.74) 100%)",
           }}
         />
       )}
@@ -113,16 +126,11 @@ export async function renderArticleOg({
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              gap: 16,
-              fontSize: 20,
+              fontSize: 26,
               fontWeight: 500,
-              letterSpacing: 3,
-              color: "#98A6BA",
-              textTransform: "uppercase",
+              color: "#00D4F0",
             }}
           >
-            <div style={{ width: 36, height: 2, background: "#00D4F0" }} />
             {eyebrow}
           </div>
           <div
@@ -138,17 +146,20 @@ export async function renderArticleOg({
           >
             {title}
           </div>
-          {subtitle && (
+          {meta && meta.length > 0 && (
             <div
               style={{
                 display: "flex",
-                marginTop: 24,
+                gap: 28,
+                marginTop: 28,
                 fontSize: 24,
                 fontWeight: 500,
                 color: "#98A6BA",
               }}
             >
-              {subtitle}
+              {meta.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
             </div>
           )}
         </div>

@@ -11,8 +11,6 @@ import { siteConfig } from "@/lib/site-config"
 // Picks up newly published articles without a redeploy.
 export const revalidate = 600
 
-const FEED_SIZE = 50
-
 function escapeXml(s: string) {
   return s.replace(
     /[<>&'"]/g,
@@ -28,7 +26,8 @@ function escapeXml(s: string) {
 }
 
 export async function GET() {
-  const articles = (await getPublishedArticles()).slice(0, FEED_SIZE)
+  // Every published article, newest first.
+  const articles = await getPublishedArticles()
   const channelUrl = `${siteConfig.url}${ARTICLES_PATH}`
 
   const items = articles.map((a) => {

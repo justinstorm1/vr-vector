@@ -327,6 +327,12 @@ export const updateArticle = mutation({
     const admin = await requireAdmin(ctx)
     const article = await ctx.db.get("articles", articleId)
     if (!article) throw new ConvexError("This article no longer exists.")
+    // Links can't become written articles: the change only goes one way.
+    if (article.source === "link") {
+      throw new ConvexError(
+        "Links to other sites can't be edited as written articles."
+      )
+    }
     const clean = await cleanNative(ctx, args, articleId)
     await ctx.db.patch("articles", articleId, {
       ...args,
@@ -419,6 +425,10 @@ export const updateLinkArticle = mutation({
     const admin = await requireAdmin(ctx)
     const article = await ctx.db.get("articles", articleId)
     if (!article) throw new ConvexError("This article no longer exists.")
+    // Turning a written article into a link goes through convertToLinkArticle.
+    if (article.source !== "link") {
+      throw new ConvexError("This is a written article, not a link.")
+    }
     const status: Status = args.published ? "published" : "draft"
     const title = required(args.title, "a title")
     await ctx.db.patch("articles", articleId, {
@@ -444,6 +454,48 @@ export const updateLinkArticle = mutation({
     })
     await claimMedia(ctx, articleId)
     await maybeQueueEmail(ctx, articleId)
+    return { success: true }
+  },
+})
+
+/**
+ * Turns a written article into a link to the same article published on
+ * another site. One way only: the written body, slug, tags and SEO fields
+ * are removed. Uploads stay attached, so deleting the article still
+ * deletes them.
+ */
+export const convertToLinkArticle = mutation({
+  args: { articleId: v.id("articles"), link: v.string() },
+  handler: async (ctx, { articleId, link }) => {
+    const admin = await requireAdmin(ctx)
+    const article = await ctx.db.get("articles", articleId)
+    if (!article) throw new ConvexError("This article no longer exists.")
+    if (article.source === "link") {
+      throw new ConvexError("This article is already a link.")
+    }
+    // Links are live or hidden; a scheduled article goes back to draft.
+    const published = article.status === "published"
+    await ctx.db.patch("articles", articleId, {
+      source: "link",
+      link: checkLink(link),
+      status: published ? "published" : "draft",
+      published,
+      scheduledFor: undefined,
+      content: undefined,
+      slug: undefined,
+      tags: undefined,
+      featured: undefined,
+      metaDescription: undefined,
+      canonicalUrl: undefined,
+      updatedAt: Date.now(),
+    })
+    await logActivity(ctx, {
+      action: "article.update",
+      actorId: admin._id,
+      targetId: articleId,
+      targetTitle: article.title,
+      detail: "Changed to a link to another site",
+    })
     return { success: true }
   },
 })
@@ -611,5 +663,24 @@ export const setEmailResult = internalMutation({
             : "Draft email created in Resend",
       })
     }
+  },
+})
+
+/**
+ * One-off repair: older link rows were saved without `source`, so the admin
+ * counted them as written. Marks every row that has a link but no source as
+ * a link. Safe to run again. `dryRun` only reports.
+ */
+export const backfillLinkSource = internalMutation({
+  args: { dryRun: v.optional(v.boolean()) },
+  handler: async (ctx, { dryRun }) => {
+    const articles = await ctx.db.query("articles").collect()
+    const missing = articles.filter((a) => a.source === undefined && a.link)
+    if (!dryRun) {
+      for (const a of missing) {
+        await ctx.db.patch("articles", a._id, { source: "link" })
+      }
+    }
+    return { fixed: dryRun ? 0 : missing.length, found: missing.length }
   },
 })

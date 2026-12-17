@@ -6,11 +6,13 @@ import {
   ExternalLink,
   Eye,
   ImagePlus,
+  Link2,
   Loader,
   Mail,
   RotateCw,
   Save,
   Sparkles,
+  TriangleAlert,
   X,
 } from "lucide-react"
 import Link from "next/link"
@@ -28,6 +30,7 @@ import {
   Textarea,
 } from "@/components/admin/fields"
 import {
+  buttonDanger,
   buttonPrimary,
   buttonSecondary,
   errorMessage,
@@ -584,7 +587,154 @@ export function WriteArticleForm({ article }: { article?: Doc<"articles"> }) {
         <Checkbox checked={featured} onChange={touch(setFeatured)}>
           Featured article
         </Checkbox>
+
+        {article && (
+          <>
+            <hr className="border-border" />
+            <ConvertToLinkField article={article} dirty={dirty} />
+          </>
+        )}
       </aside>
+    </div>
+  )
+}
+
+/**
+ * Turns a written article into a link to the same article on another site.
+ * One way only, so it asks for confirmation first.
+ */
+function ConvertToLinkField({
+  article,
+  dirty,
+}: {
+  article: Doc<"articles">
+  dirty: boolean
+}) {
+  const convert = useMutation(api.articles.convertToLinkArticle)
+  const dialog = React.useRef<HTMLDialogElement>(null)
+  const [link, setLink] = React.useState("")
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
+
+  const validLink = React.useMemo(() => {
+    try {
+      const url = new URL(link.trim())
+      return url.protocol === "https:" || url.protocol === "http:"
+    } catch {
+      return false
+    }
+  }, [link])
+
+  function close() {
+    if (busy) return
+    dialog.current?.close()
+  }
+
+  async function confirm() {
+    if (!validLink) return
+    setBusy(true)
+    setError(null)
+    try {
+      // The edit page swaps to the link form once the article changes.
+      await convert({ articleId: article._id, link: link.trim() })
+      dialog.current?.close()
+    } catch (e) {
+      setError(errorMessage(e, "Couldn't change the article."))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="space-y-3">
+      <p className="flex items-center gap-2 text-sm font-medium text-text-primary">
+        <Link2 className="size-4 text-text-secondary" /> Published on another
+        site?
+      </p>
+      <p className="text-[0.8125rem] text-text-secondary">
+        Replace this article with a link to where it was published.
+      </p>
+      <button
+        type="button"
+        className={cx(buttonDanger, withIcon, "h-10 w-full")}
+        onClick={() => {
+          setError(null)
+          dialog.current?.showModal()
+        }}
+      >
+        <Link2 />
+        Change to a link
+      </button>
+
+      <dialog
+        ref={dialog}
+        aria-labelledby="convert-title"
+        onCancel={(e) => busy && e.preventDefault()}
+        onClick={(e) => e.target === e.currentTarget && close()}
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-[4px] border border-border bg-surface p-0 text-text-primary backdrop:bg-background/80 backdrop:backdrop-blur-sm"
+      >
+        <div className="space-y-5 p-6">
+          <div className="flex items-start gap-3">
+            <TriangleAlert className="mt-0.5 size-5 shrink-0 text-danger" />
+            <div className="space-y-2">
+              <h2
+                id="convert-title"
+                className="font-display text-xl font-semibold tracking-tight"
+              >
+                Change to a link?
+              </h2>
+              <p className="text-sm text-text-secondary">
+                This can&apos;t be undone. The written text, slug, tags, SEO
+                description and featured setting will be removed, and the
+                article will link to the other site instead. Its page on this
+                site will stop working.
+              </p>
+              {dirty && (
+                <p className="text-sm text-danger">
+                  Your unsaved changes will be lost.
+                </p>
+              )}
+            </div>
+          </div>
+
+          <Field label="Link to the article" htmlFor="convert-link">
+            <Input
+              id="convert-link"
+              type="url"
+              placeholder="https://…"
+              value={link}
+              onChange={(e) => setLink(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && confirm()}
+            />
+          </Field>
+
+          {error && <Notice tone="error">{error}</Notice>}
+
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              className={cx(buttonSecondary, "h-10")}
+              disabled={busy}
+              onClick={close}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className={cx(
+                buttonDanger,
+                withIcon,
+                "h-10 bg-danger/10 hover:border-danger"
+              )}
+              disabled={!validLink || busy}
+              onClick={confirm}
+            >
+              {busy ? <Loader className="animate-spin" /> : <Link2 />}
+              Change to a link
+            </button>
+          </div>
+        </div>
+      </dialog>
     </div>
   )
 }

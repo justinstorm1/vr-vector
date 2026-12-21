@@ -1,6 +1,6 @@
 # VR Vector
 
-Coming-soon site for [vrvector.com](https://vrvector.com), an independent virtual reality media and lifestyle brand.
+Coming-soon site for [www.vrvector.com](https://www.vrvector.com), an independent virtual reality media and lifestyle brand.
 
 Built with Next.js 16 (App Router), TypeScript and Tailwind CSS 4. Runtime dependencies are limited to `next`, `react` and `react-dom`.
 
@@ -139,7 +139,7 @@ Each article has an **Email subscribers when published** checkbox (on by default
    | Variable               | Purpose                                                                                                                                 |
    | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
    | `ADMIN_EMAILS`         | Only listed addresses receive sign-in links. Sign-in and every admin function check this list again.                        |
-   | `SITE_URL`             | Origin used in sign-in links and newsletter links. `http://localhost:3000` on the dev deployment, `https://vrvector.com` on production. |
+   | `SITE_URL`             | Origin used in sign-in links and newsletter links. `http://localhost:3000` on the dev deployment, `https://www.vrvector.com` on production. |
    | `RESEND_API_KEY`       | Sends the sign-in emails and creates the newsletter broadcasts.                                                                         |
    | `RESEND_SEGMENT_ID`    | The "VR Vector Newsletter" segment.                                                                                                     |
    | `EMAIL_FROM`           | Sender. Must be on a domain verified in Resend.                                                                                         |
@@ -184,7 +184,7 @@ Uploads are stored in Convex file storage, and deleting an article deletes its u
 1. Push the repository to GitHub, GitLab or Bitbucket.
 2. In Vercel, choose **Add New → Project** and import the repository. The framework preset (Next.js) and build settings are detected automatically.
 3. Add any newsletter environment variables.
-4. For Convex: in the Convex dashboard, open the production deployment, set the same Convex variables as above (with `SITE_URL=https://vrvector.com`), and generate a deploy key. In Vercel, add it as `CONVEX_DEPLOY_KEY` and change the build command to `npx convex deploy --cmd 'npm run build'`. Each deploy then pushes `convex/` and builds the site against the production deployment.
+4. For Convex: in the Convex dashboard, open the production deployment, set the same Convex variables as above (with `SITE_URL=https://www.vrvector.com`), and generate a deploy key. In Vercel, add it as `CONVEX_DEPLOY_KEY` and change the build command to `npx convex deploy --cmd 'npm run build'`. Each deploy then pushes `convex/` and builds the site against the production deployment.
 5. Deploy, then add `vrvector.com` under **Project → Settings → Domains** and follow the DNS instructions.
 
 If the production domain changes, update `url` in `lib/site-config.ts` so canonical URLs, the sitemap and social images point to the right place.

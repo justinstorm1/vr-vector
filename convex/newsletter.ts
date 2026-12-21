@@ -51,7 +51,7 @@ export const sendArticle = internalAction({
       return
     }
 
-    const siteUrl = (env.SITE_URL ?? "https://vrvector.com").replace(/\/$/, "")
+    const siteUrl = (env.SITE_URL ?? "https://www.vrvector.com").replace(/\/$/, "")
     const external = isExternal(article)
     const href = articleHref(article)
     const url = external ? href : `${siteUrl}${href}`

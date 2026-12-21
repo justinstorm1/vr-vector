@@ -9,7 +9,7 @@
 export const siteConfig = {
   name: "VR Vector",
   domain: "vrvector.com",
-  url: "https://vrvector.com",
+  url: "https://www.vrvector.com",
   description:
     "Independent coverage of VR hardware, immersive experiences, fitness, entertainment, and the people building what's next.",
   tagline: "A New Perspective on Virtual Reality",

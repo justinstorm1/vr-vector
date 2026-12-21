@@ -21,6 +21,7 @@ import * as React from "react"
 
 import { DASHBOARD_PATH } from "@/components/admin/admin-shell"
 import { writePreviewDraft } from "@/components/admin/article-preview"
+import { ArticleImage } from "@/components/articles/article-image"
 import { RichTextEditor } from "@/components/admin/editor/rich-text-editor"
 import {
   Field,
@@ -131,14 +132,9 @@ function HeaderImageField({
       hint="Upload or paste a URL"
     >
       {value && (
-        <div className="relative mb-3 overflow-hidden rounded-[3px] border border-border">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={value}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="aspect-video w-full object-cover"
-          />
+        <div className="relative mb-3 aspect-video overflow-hidden rounded-[3px] border border-border">
+          {/* Uploads get a resized copy; pasted links from other sites stay plain <img>. */}
+          <ArticleImage src={value} sizes="(min-width: 768px) 640px, 100vw" />
           <button
             type="button"
             onClick={() => onChange("")}

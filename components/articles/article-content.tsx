@@ -2,7 +2,7 @@ import Image from "next/image"
 import { Fragment } from "react"
 
 import { articleHeadings, isArticleFont } from "@/lib/articles"
-import { isConvexFile } from "@/lib/images"
+import { cachedImageUrl, isConvexFile } from "@/lib/images"
 import { cx } from "@/lib/cx"
 
 /** A ProseMirror/TipTap JSON node, as stored in `articles.content`. */
@@ -230,7 +230,13 @@ function Node({ node, id }: { node: RichNode; id?: string }) {
         <figure>
           <video
             src={src}
-            poster={safeHref(a.poster)}
+            // The poster still loads with preload="none", so send uploads
+            // through the optimizer rather than the original from Convex.
+            poster={
+              typeof a.poster === "string" && isConvexFile(a.poster)
+                ? cachedImageUrl(a.poster, 1200, "")
+                : safeHref(a.poster)
+            }
             controls
             playsInline
             // Videos can be large: don't download any of it until played.

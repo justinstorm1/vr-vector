@@ -12,7 +12,7 @@ const app = defineApp({
   env: {
     /** Comma-separated addresses allowed to sign in to /admin. */
     ADMIN_EMAILS: v.optional(v.string()),
-    /** Origin of the site: http://localhost:3000 in dev, https://vrvector.com in prod. */
+    /** Origin of the site: http://localhost:3000 in dev, https://www.vrvector.com in prod. */
     SITE_URL: v.optional(v.string()),
     RESEND_API_KEY: v.optional(v.string()),
     /** The "VR Vector Newsletter" segment. */

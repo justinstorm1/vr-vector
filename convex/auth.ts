@@ -8,7 +8,7 @@ import { components, internal } from "./_generated/api"
 import { env } from "./_generated/server"
 
 // Where the emailed sign-in link lands. Set SITE_URL on each Convex
-// deployment: http://localhost:3000 in dev, https://vrvector.com in prod.
+// deployment: http://localhost:3000 in dev, https://www.vrvector.com in prod.
 const SITE_URL = env.SITE_URL ?? "http://localhost:3000"
 
 const auth = setupConvexAuth({ component: components.auth })

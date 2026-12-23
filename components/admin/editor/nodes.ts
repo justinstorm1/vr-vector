@@ -174,7 +174,7 @@ export function toEmbedUrl(input: string) {
   if (vimeo) {
     return {
       variant: "vimeo" as const,
-      src: `https://player.vimeo.com/video/${vimeo}`,
+      src: `https://player.vimeo.com/video/${vimeo}?dnt=1`,
     }
   }
   return null

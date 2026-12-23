@@ -51,7 +51,7 @@ export async function POST(request: Request) {
   // Honeypot: real visitors never see or fill this field.
   if (company) return Response.json({ ok: true })
 
-  const result = await subscribe(email)
+  const result = await subscribe(email, new URL(request.url).origin)
   if (result.ok) return Response.json(result)
   return Response.json(result, { status: STATUS[result.reason] })
 }

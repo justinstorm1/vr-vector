@@ -35,12 +35,13 @@ export function Hero() {
           >
             <NewsletterForm />
             <p className="text-sm leading-relaxed text-text-secondary">
-              New articles by email. Unsubscribe any time.{" "}
+              New articles by email once you confirm your address. Unsubscribe
+              any time.{" "}
               <Link
                 href={siteConfig.privacyHref}
                 className="text-text-primary underline decoration-border underline-offset-4 transition-colors hover:decoration-primary"
               >
-                Privacy
+                Privacy Policy
               </Link>
             </p>
           </div>

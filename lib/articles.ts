@@ -54,6 +54,19 @@ export function articleHref(article: {
 export const categoryHref = (name: string) =>
   `${ARTICLES_PATH}/category/${slugify(name)}`
 
+/**
+ * VR fitness articles, listed on the VR Vector Athletics page: any article
+ * whose category or a tag mentions fitness ("Fitness", "VR Fitness", …).
+ */
+export function isFitnessArticle(article: {
+  category: string
+  tags?: string[]
+}) {
+  return [article.category, ...(article.tags ?? [])].some((name) =>
+    slugify(name).split("-").includes("fitness")
+  )
+}
+
 export const tagHref = (tag: string) => `${ARTICLES_PATH}/tag/${slugify(tag)}`
 
 export function slugify(s: string) {

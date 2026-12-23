@@ -22,6 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: siteConfig.url, changeFrequency: "weekly", priority: 1 },
     { url: url(ARTICLES_PATH), changeFrequency: "daily", priority: 0.8 },
+    {
+      url: url(siteConfig.athleticsHref),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
     // Imported links live on other sites, so only written articles count.
     ...articles
       .filter((a) => !isExternal(a))

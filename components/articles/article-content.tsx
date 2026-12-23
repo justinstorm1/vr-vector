@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Fragment } from "react"
 
+import { VideoEmbed } from "@/components/articles/video-embed"
 import { articleHeadings, isArticleFont } from "@/lib/articles"
 import { cachedImageUrl, isConvexFile } from "@/lib/images"
 import { cx } from "@/lib/cx"
@@ -210,16 +211,11 @@ function Node({ node, id }: { node: RichNode; id?: string }) {
         if (!src) return null
         return (
           <figure>
-            <div className="aspect-video overflow-hidden rounded-[4px]">
-              <iframe
-                src={src}
-                title={caption ?? "Embedded video"}
-                className="size-full"
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+            <VideoEmbed
+              src={src}
+              variant={a.variant}
+              title={caption ?? "Embedded video"}
+            />
             {caption && <figcaption>{caption}</figcaption>}
           </figure>
         )

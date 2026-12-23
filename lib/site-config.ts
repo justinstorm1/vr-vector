@@ -6,6 +6,9 @@
  * is hidden from the page automatically.
  */
 
+/** StormXR LLC's postal address. Matches MAILING_ADDRESS on Convex. */
+const mailingAddress = ["971 US Highway 202, Suite N", "Branchburg, NJ 08876"]
+
 export const siteConfig = {
   name: "VR Vector",
   domain: "vrvector.com",
@@ -15,6 +18,8 @@ export const siteConfig = {
   tagline: "A New Perspective on Virtual Reality",
   locale: "en_US",
   company: "StormXR LLC",
+  /** Postal address, shown in the legal pages and confirmation emails. */
+  mailingAddress,
 
   author: {
     name: "Craig Storm",
@@ -35,9 +40,27 @@ export const siteConfig = {
   },
 
   subscribeHref: "/#subscribe",
+  /** VR Vector Athletics: the apparel line and every VR fitness article. */
+  athleticsHref: "/athletics",
+  /** The VR Vector Athletics store on Fourthwall. */
+  storeUrl: "https://vr-vector-shop.fourthwall.com",
   privacyHref: "/privacy",
   termsHref: "/terms",
   legalEmail: "hello@vrvector.com",
+
+  /**
+   * DMCA designated agent (17 U.S.C. § 512(c)(2)), shown on the Terms of Use.
+   * Must match the designation filed with the U.S. Copyright Office at
+   * dmca.copyright.gov, which expires every three years. Any empty field is
+   * hidden, but the law requires a name, address, phone number and email.
+   */
+  dmcaAgent: {
+    name: "Copyright Agent, StormXR LLC",
+    address: mailingAddress,
+    phone: "",
+    email: "hello@vrvector.com",
+  },
+  dmcaHref: "/terms#dmca",
 } as const
 
 export type SiteConfig = typeof siteConfig

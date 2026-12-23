@@ -28,7 +28,25 @@
   {% endfor %}
 {% endcapture %}
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+  /* Fonts are served from vrvector.com, not Google Fonts, so loading the store
+     sends no visitor data to Google (GDPR). Unique names keep the theme's own
+     fonts from overriding them. */
+  @font-face {
+    font-family: "VV Inter";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("https://www.vrvector.com/fonts/inter-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "VV Space Grotesk";
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url("https://www.vrvector.com/fonts/space-grotesk-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
 
   #vv-{{ section.id }} {
     --ice: #00d4f0;
@@ -36,10 +54,10 @@
     --paper: #f4f7fb;
     --muted: #98a6ba;
     --line: #223047;
-    --display: "Space Grotesk", Inter, sans-serif;
+    --display: "VV Space Grotesk", "VV Inter", sans-serif;
     background: var(--ink);
     color: var(--paper);
-    font: 400 16px/1.55 Inter, system-ui, sans-serif;
+    font: 400 16px/1.55 "VV Inter", system-ui, sans-serif;
     text-align: left;
     width: 100%;
     isolation: isolate;
@@ -82,7 +100,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font: 600 11px/1.5 Inter, sans-serif;
+    font: 600 11px/1.5 "VV Inter", sans-serif;
     letter-spacing: .17em;
     text-transform: uppercase;
     color: var(--ice);
@@ -106,7 +124,7 @@
     gap: 20px;
     min-height: 50px;
     padding: 12px 22px;
-    font: 600 15px/1.4 Inter, sans-serif;
+    font: 600 15px/1.4 "VV Inter", sans-serif;
     color: var(--ink);
     background: var(--ice);
     border-radius: 3px;

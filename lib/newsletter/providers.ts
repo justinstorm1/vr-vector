@@ -2,6 +2,14 @@ import "server-only"
 
 import { Resend } from "resend"
 
+import {
+  confirmEmail,
+  CONFIRM_PATH,
+  createConfirmToken,
+  readConfirmToken,
+} from "@/lib/newsletter/confirm"
+import { siteConfig } from "@/lib/site-config"
+
 /**
  * Newsletter provider adapters. Select one with NEWSLETTER_PROVIDER and set
  * that provider's variables (see README). If nothing is configured the
@@ -143,13 +151,41 @@ const providers: Record<string, () => Provider | undefined> = {
   },
 }
 
-function getProvider(): Provider | undefined {
+function providerName() {
   // Resend is used by default whenever its API key is present.
   const name =
     env("NEWSLETTER_PROVIDER")?.toLowerCase() ??
     (env("RESEND_API_KEY") ? "resend" : undefined)
-  if (!name || !(name in providers)) return
-  return providers[name]()
+  return name && name in providers ? name : undefined
+}
+
+function getProvider(): Provider | undefined {
+  const name = providerName()
+  return name ? providers[name]() : undefined
+}
+
+/**
+ * Resend adds contacts straight away, so for it we run double opt-in
+ * ourselves (see lib/newsletter/confirm.ts). The other providers run their
+ * own confirmation step, set up in their dashboards (Mailchimp's is below).
+ */
+const needsOwnConfirmation = () => providerName() === "resend"
+
+async function sendConfirmation(email: string, origin: string) {
+  const link = `${origin}${CONFIRM_PATH}?token=${createConfirmToken(email)}`
+  const { subject, html, text } = confirmEmail(link)
+  const { error } = await new Resend(env("RESEND_API_KEY")).emails.send({
+    from: env("EMAIL_FROM") ?? `${siteConfig.name} <${siteConfig.legalEmail}>`,
+    to: email,
+    subject,
+    html,
+    text,
+  })
+  if (error) {
+    console.error("[newsletter] confirmation email failed", error)
+    return false
+  }
+  return true
 }
 
 export function isNewsletterConfigured() {
@@ -170,13 +206,38 @@ function isAlreadySubscribed(status: number, body: string) {
   )
 }
 
-export async function subscribe(rawEmail: string): Promise<SubscribeResult> {
+/**
+ * Starts a subscription. With Resend this only emails a confirmation link
+ * (built on `origin`); the address joins the list in `confirmSubscription`.
+ */
+export async function subscribe(
+  rawEmail: string,
+  origin: string
+): Promise<SubscribeResult> {
   const email = rawEmail.trim().toLowerCase()
   if (!isValidEmail(email)) return { ok: false, reason: "invalid_email" }
 
   const provider = getProvider()
   if (!provider) return { ok: false, reason: "not_configured" }
 
+  if (needsOwnConfirmation()) {
+    try {
+      return (await sendConfirmation(email, origin))
+        ? { ok: true }
+        : { ok: false, reason: "provider_error" }
+    } catch (error) {
+      console.error("[newsletter] confirmation email failed", error)
+      return { ok: false, reason: "provider_error" }
+    }
+  }
+  return addToProvider(provider, email)
+}
+
+/** Adds the address to the list, treating "already subscribed" as success. */
+async function addToProvider(
+  provider: Provider,
+  email: string
+): Promise<{ ok: true } | { ok: false; reason: "provider_error" }> {
   try {
     const res = await provider(email)
     if (res.ok) return { ok: true }
@@ -188,4 +249,18 @@ export async function subscribe(rawEmail: string): Promise<SubscribeResult> {
     console.error("[newsletter] request failed", error)
     return { ok: false, reason: "provider_error" }
   }
+}
+
+export type ConfirmResult =
+  { ok: true } | { ok: false; reason: "invalid" | "expired" | "provider_error" }
+
+/** Adds the address in a confirmation link to the list. */
+export async function confirmSubscription(
+  token: string
+): Promise<ConfirmResult> {
+  const read = readConfirmToken(token)
+  if (!read.ok) return read
+  const provider = getProvider()
+  if (!provider) return { ok: false, reason: "provider_error" }
+  return addToProvider(provider, read.email)
 }

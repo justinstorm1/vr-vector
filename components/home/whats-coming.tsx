@@ -1,6 +1,10 @@
+import { ArrowUpRight } from "lucide-react"
+import Link from "next/link"
+
 import { Logo } from "@/components/brand/logo"
 import { CoverageIcon } from "@/components/home/coverage-icons"
 import { coverageAreas } from "@/lib/coverage"
+import { siteConfig } from "@/lib/site-config"
 
 /** The four areas VR Vector covers, then the Athletics apparel teaser. */
 export function WhatsComing() {
@@ -40,13 +44,31 @@ export function WhatsComing() {
         </ul>
 
         <div className="mt-20 flex flex-col items-center text-center sm:mt-24">
-          <Logo variant="athletics" className="w-[180px] sm:w-[220px]" />
+          <Link href={siteConfig.athleticsHref} className="-m-2 p-2">
+            <Logo variant="athletics" className="w-[180px] sm:w-[220px]" />
+          </Link>
           <p className="mt-8 max-w-md leading-relaxed text-text-secondary">
-            Performance-inspired apparel for people who move in virtual worlds.
+            Your source for VR fitness news, reviews, and insights, featuring an
+            exclusive collection of VR-inspired athletic apparel.
           </p>
-          <p className="mt-5 rounded-[3px] border border-border px-2.5 py-1 text-sm font-medium text-text-secondary">
-            Coming soon
-          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link
+              href={siteConfig.athleticsHref}
+              className="inline-flex h-11 pressable items-center rounded-[3px] border border-border px-5 text-sm font-medium text-text-primary hover:border-text-secondary"
+            >
+              Explore Athletics
+            </Link>
+            <a
+              href={siteConfig.storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 pressable items-center gap-2 rounded-[3px] bg-primary px-5 text-sm font-semibold text-background hover:bg-primary-strong"
+            >
+              Shop the store
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

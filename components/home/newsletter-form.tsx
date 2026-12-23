@@ -24,7 +24,7 @@ const MESSAGES = {
     "Something went wrong on our end and your address was not saved. Please try again in a moment.",
   network: "We couldn't reach the server. Check your connection and try again.",
   success:
-    "Thanks for subscribing. Watch your inbox for a confirmation from VR Vector.",
+    "Almost done. Check your inbox for an email from VR Vector and confirm your address to start receiving articles.",
 } as const
 
 export function NewsletterForm() {
@@ -149,7 +149,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={submitting || status.kind === "limited"}
-          className="h-13 shrink-0 rounded-[3px] bg-primary px-7 text-[0.9375rem] font-semibold text-background pressable hover:bg-primary-strong disabled:cursor-progress disabled:opacity-70"
+          className="h-13 shrink-0 pressable rounded-[3px] bg-primary px-7 text-[0.9375rem] font-semibold text-background hover:bg-primary-strong disabled:cursor-progress disabled:opacity-70"
         >
           {submitting ? "Subscribing…" : "Subscribe"}
         </button>

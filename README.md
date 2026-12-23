@@ -69,7 +69,7 @@ The logos in `public/brand/` come straight from the VR Vector brand kit. All let
 - `header.svg`: compact lockup in the site header (158px wide on phones, 210px on desktop)
 - `vr-vector.svg`: lockup at the original proportions (used in the OG image)
 - `symbol.svg` / `symbol-white.svg`: standalone mark in color or monochrome
-- `athletics.svg`: VR Vector Athletics, used only in the apparel teaser
+- `athletics.svg`: VR Vector Athletics, used on the home teaser and the `/athletics` page
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: copied to `app/` as `icon.svg`, `favicon.ico` and `apple-icon.png`, so Next.js generates the icon tags
 
 To update a logo, replace the file in `public/brand/` (and the matching icon file in `app/`) with the new brand kit version.
@@ -111,10 +111,16 @@ Keys are only read on the server and never reach the browser. The form validates
 ### Emailing everyone with Resend
 
 1. Put your key and segment ID in `.env.local` as `RESEND_API_KEY=re_...` and `RESEND_SEGMENT_ID=...` (no `NEXT_PUBLIC_` prefix, which would expose them to browsers). Add the same variables in Vercel and redeploy.
-2. Every address entered in the form appears under **Contacts** in Resend, in the "VR Vector Newsletter" segment.
+2. Signups use double opt-in (`lib/newsletter/confirm.ts`). The form only emails a confirmation link, sent from `EMAIL_FROM` (default `VR Vector <hello@vrvector.com>`). The address appears under **Contacts** in Resend, in the "VR Vector Newsletter" segment, once its owner opens the link and presses **Confirm subscription** at `/newsletter/confirm`. Links are signed and last three days; nothing is stored for addresses that never confirm. Optionally set `NEWSLETTER_CONFIRM_SECRET` to sign links with a key other than one derived from `RESEND_API_KEY` (changing either invalidates links not yet confirmed).
 3. To send an update to all of them, verify your sending domain under **Domains**, then open **Broadcasts**, create a broadcast, choose the "VR Vector Newsletter" segment, write the email and send or schedule it. Resend adds an unsubscribe link and skips anyone who has unsubscribed.
 
+Other providers add addresses directly, so turn on double opt-in in their dashboards (the Mailchimp adapter already requests it).
+
 To add another provider, add an entry to the `providers` map in `lib/newsletter/providers.ts`.
+
+## Fourthwall store section
+
+`fourthwall/store.html` is pasted into a Fourthwall Custom Code section. It loads its fonts from `public/fonts` on www.vrvector.com rather than from Google Fonts, so the site must be deployed before the store section can use them. After changing the file, paste it into Fourthwall again.
 
 ## Admin and articles (Convex)
 

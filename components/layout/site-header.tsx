@@ -12,7 +12,10 @@ import { siteConfig } from "@/lib/site-config"
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
-  const onArticles = pathname.startsWith(ARTICLES_PATH)
+  const navLinks = [
+    { label: "Articles", href: ARTICLES_PATH },
+    { label: "Athletics", href: siteConfig.athleticsHref },
+  ]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -32,33 +35,38 @@ export function SiteHeader() {
     >
       <div className="container-page flex h-[var(--header-height)] items-center justify-between gap-4 sm:gap-6">
         <Link href="/" className="-m-1 shrink-0 p-1">
-          <Logo
-            variant="symbol"
-            priority
-            className="w-8 min-[380px]:hidden"
-          />
+          <Logo variant="symbol" priority className="w-8 min-[380px]:hidden" />
           <Logo
             priority
             className="hidden w-[124px] min-[380px]:block sm:w-[158px] md:w-[210px]"
           />
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-7">
-          <Link
-            href={ARTICLES_PATH}
-            aria-current={onArticles ? "page" : undefined}
-            className={cx(
-              "text-sm font-medium transition-colors",
-              onArticles
-                ? "text-text-primary"
-                : "text-text-secondary hover:text-text-primary"
-            )}
-          >
-            Articles
-          </Link>
+        <nav
+          aria-label="Primary"
+          className="flex items-center gap-3.5 sm:gap-7"
+        >
+          {navLinks.map((link) => {
+            const current = pathname.startsWith(link.href)
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={current ? "page" : undefined}
+                className={cx(
+                  "text-sm font-medium transition-colors",
+                  current
+                    ? "text-text-primary"
+                    : "text-text-secondary hover:text-text-primary"
+                )}
+              >
+                {link.label}
+              </Link>
+            )
+          })}
           <Link
             href={siteConfig.subscribeHref}
-            className="inline-flex h-9 items-center rounded-[3px] border border-primary/50 px-3 text-sm font-medium whitespace-nowrap text-primary pressable hover:border-primary hover:bg-primary hover:text-background sm:px-4"
+            className="inline-flex h-9 pressable items-center rounded-[3px] border border-primary/50 px-3 text-sm font-medium whitespace-nowrap text-primary hover:border-primary hover:bg-primary hover:text-background sm:px-4"
           >
             Get updates
           </Link>
